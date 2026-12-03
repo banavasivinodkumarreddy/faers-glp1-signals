@@ -13,7 +13,7 @@ This is a reproducible pharmacovigilance project built only on **public data** (
 * **measured attention** from Wikipedia pageviews and PubMed publication counts (lead-lag and Granger tests),
 * a **real exposure denominator** from Medicare Part D claims, and
 * a **Bradford Hill evidence scorecard** per signal, and
-* **pre-specified confirmatory tests** written into a [protocol](paper/protocol.md) and committed *before* they were run: negative-control events, interrupted time series at fixed external dates, a deduplicated suspect-only recount, and **replication in a second national database** (Health Canada's Canada Vigilance).
+* **pre-specified confirmatory tests** written into a [protocol](paper/protocol.md), committed *before* they were run and registered on [OSF](https://osf.io/6ecg4): negative-control events, interrupted time series at fixed external dates, a deduplicated suspect-only recount, and **replication in a second national database** (Health Canada's Canada Vigilance).
 
 A draft research letter written to the READUS-PV reporting guideline is in [`paper/manuscript.md`](paper/manuscript.md).
 
@@ -161,7 +161,7 @@ docs/                       plain-language explainer, results, interview Q&A
 
 ## Next steps
 
-Register the protocol on OSF and find a faculty co-author ([steps](paper/coauthor_outreach.md)), deduplication of all pairs from the quarterly ASCII files, MedDRA SMQ grouping, an obesity-matched comparator for semaglutide and tirzepatide, and EBGM.
+Find a faculty co-author ([steps](paper/coauthor_outreach.md)), deduplication of all pairs from the quarterly ASCII files, MedDRA SMQ grouping, an obesity-matched comparator for semaglutide and tirzepatide, and EBGM.
 
 ## Data and licence
 

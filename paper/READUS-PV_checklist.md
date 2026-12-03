@@ -35,4 +35,4 @@ READUS-PV is the reporting guideline for disproportionality analyses (Fusaroli M
 | 14a | Funding | Declarations |
 | 14b | Conflicts of interest | Declarations |
 | 14c | Ethics approval | Declarations (public, de-identified data) |
-| 14d | Data, code (with versions) and protocol availability | Declarations; GitHub repository; protocol `paper/protocol.md` (commit 3c3e6c5) with deviations log |
+| 14d | Data, code (with versions) and protocol availability | Declarations; GitHub repository; protocol `paper/protocol.md` (commit 3c3e6c5; OSF https://osf.io/6ecg4) with deviations log |

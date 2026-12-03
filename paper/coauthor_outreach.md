@@ -22,7 +22,7 @@ Check each person's recent papers on PubMed first and mention one in your email.
 >
 > I am an MS Biotechnology student at USF Morsani. I read your paper on [specific paper] and it shaped how I approached a project I would value your view on.
 >
-> Using only public data, I studied how media and scientific attention changed FDA adverse event reporting for GLP-1 drugs (semaglutide, tirzepatide). The study combines disproportionality analysis of 15.7 million FAERS reports with change-point and interrupted time series models, Wikipedia and PubMed attention measures, Medicare Part D exposure, review of 7,375 case reports, negative-control events and replication in Canada Vigilance. The confirmatory analyses followed a protocol committed before they were run.
+> Using only public data, I studied how media and scientific attention changed FDA adverse event reporting for GLP-1 drugs (semaglutide, tirzepatide). The study combines disproportionality analysis of 15.7 million FAERS reports with change-point and interrupted time series models, Wikipedia and PubMed attention measures, Medicare Part D exposure, review of 7,375 case reports, negative-control events and replication in Canada Vigilance. The confirmatory analyses followed a protocol committed before they were run and registered on OSF (https://osf.io/6ecg4).
 >
 > The main finding is that semaglutide with impaired gastric emptying was a stable signal years before the 2023 to 2024 media attention, while tirzepatide with NAION had no signal until attention arrived.
 >

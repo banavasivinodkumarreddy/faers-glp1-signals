@@ -116,7 +116,7 @@ Two methodological points generalise. First, a whole-period ROR conflates eviden
 
 ## Declarations
 
-**Funding:** none. **Conflicts of interest:** none. **Ethics:** public, de-identified data; no ethics approval required. **Data and code:** all code, data extracts, cached API responses, figures and tables at https://github.com/banavasivinodkumarreddy/faers-glp1-signals (MIT licence). The confirmatory analyses followed a protocol committed before they were run (`paper/protocol.md`, commit 3c3e6c5); earlier analyses were exploratory, as the commit history shows. OSF registration: [to add]. Canada Vigilance data are published by Health Canada under the Open Government Licence (Canada).
+**Funding:** none. **Conflicts of interest:** none. **Ethics:** public, de-identified data; no ethics approval required. **Data and code:** all code, data extracts, cached API responses, figures and tables at https://github.com/banavasivinodkumarreddy/faers-glp1-signals (MIT licence). The confirmatory analyses followed a protocol committed before they were run (`paper/protocol.md`, commit 3c3e6c5); earlier analyses were exploratory, as the commit history shows. Registered retrospectively on OSF Registries (https://osf.io/6ecg4), as the plan was registered after the analyses ran. Canada Vigilance data are published by Health Canada under the Open Government Licence (Canada).
 
 ## References
 
