@@ -1,0 +1,31 @@
+# Runs on every push: unit tests, then the full Snakemake pipeline from the
+# cached openFDA responses (no network calls), then checks nothing changed.
+name: tests-and-pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}   # login shell so the conda env is active
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up conda environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Re-run the whole pipeline from cache
+        run: snakemake -c1 --forceall
+
+      - name: Results must match what is committed
+        run: git diff --exit-code -- results/tables
