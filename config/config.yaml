@@ -1,0 +1,47 @@
+# Everything the pipeline needs to know lives here.
+# Change a value, re-run `snakemake -c1`, and only the affected steps re-run.
+
+# Report receive-date window (inclusive, YYYYMMDD). Fixed so results are reproducible.
+date_start: "20150101"
+date_end: "20260630"
+
+# GLP-1 receptor agonists, matched on the FAERS active-substance field.
+drugs:
+  - SEMAGLUTIDE
+  - LIRAGLUTIDE
+  - TIRZEPATIDE
+  - DULAGLUTIDE
+  - EXENATIDE
+
+# Targeted adverse events (MedDRA Preferred Terms, exactly as FAERS spells them).
+# Grouped so the figures and the explainer can talk about them by theme.
+events:
+  "Expected GI effects (positive controls)":
+    - NAUSEA
+    - VOMITING
+    - DIARRHOEA
+    - CONSTIPATION
+  "Pancreas and gallbladder":
+    - PANCREATITIS
+    - PANCREATITIS ACUTE
+    - CHOLELITHIASIS
+    - CHOLECYSTITIS
+  "Gut motility":
+    - IMPAIRED GASTRIC EMPTYING
+    - ILEUS
+    - INTESTINAL OBSTRUCTION
+  "Other debated events":
+    - OPTIC ISCHAEMIC NEUROPATHY
+    - SUICIDAL IDEATION
+    - ALOPECIA
+    - ASPIRATION
+    - HYPOGLYCAEMIA
+    - THYROID CANCER
+
+# Untargeted screen: how many of each drug's most-reported events to test.
+screen_top_n: 100
+
+# Signal rules (see docs/03_statistics.md)
+min_cases: 3          # a >= 3 reports
+prr_threshold: 2.0    # Evans et al. 2001
+chi2_threshold: 4.0

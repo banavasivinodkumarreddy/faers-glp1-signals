@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.snakemake/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+# The raw API cache is small and kept on purpose so results are reproducible.
