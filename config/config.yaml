@@ -122,3 +122,36 @@ plausibility:
   SUICIDAL IDEATION:
     grade: weak
     reason: "GLP-1 receptors act in brain reward circuits, but no consistent mechanism for suicidality is established; obesity and depression are strongly linked."
+
+# ---- Confirmatory extensions, pre-specified in paper/protocol.md ------------
+confirmatory:
+  negative_controls:
+    - LIGAMENT SPRAIN
+    - CONTUSION
+    - INGROWING NAIL
+    - HERPES ZOSTER
+    - SEASONAL ALLERGY
+    - OTITIS MEDIA
+    - ROAD TRAFFIC ACCIDENT
+    - SKIN LACERATION
+  negative_control_drugs: [SEMAGLUTIDE, TIRZEPATIDE]
+  # Headline pairs and their pre-specified external interruption quarter.
+  its_pairs:
+    - {drug: SEMAGLUTIDE, event: IMPAIRED GASTRIC EMPTYING, interruption: 2023Q3, external: "Gastroparesis lawsuits and media coverage"}
+    - {drug: TIRZEPATIDE, event: IMPAIRED GASTRIC EMPTYING, interruption: 2023Q3, external: "Gastroparesis lawsuits and media coverage"}
+    - {drug: SEMAGLUTIDE, event: OPTIC ISCHAEMIC NEUROPATHY, interruption: 2024Q3, external: "JAMA Ophthalmology cohort study"}
+    - {drug: TIRZEPATIDE, event: OPTIC ISCHAEMIC NEUROPATHY, interruption: 2024Q3, external: "JAMA Ophthalmology cohort study"}
+    - {drug: SEMAGLUTIDE, event: SUICIDAL IDEATION, interruption: 2023Q3, external: "EMA safety committee review"}
+  its_min_drug_reports: 10
+  last_complete_quarter: 2026Q1
+  nc_fold_threshold: 5
+  nc_inflation_threshold: 3.9
+  segmentation_min_fold: 1.5
+  segmentation_max_points: 3
+  # Second database: Health Canada, Canada Vigilance public data extract.
+  canada_url: "https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/dhp-mps/alt_formats/zip/medeff/databasdon/extract_extrait.zip"
+  canada_drugs: [SEMAGLUTIDE, TIRZEPATIDE]
+  canada_brands:
+    SEMAGLUTIDE: [OZEMPIC, WEGOVY, RYBELSUS]
+    TIRZEPATIDE: [MOUNJARO, ZEPBOUND]
+  canada_events: [IMPAIRED GASTRIC EMPTYING, OPTIC ISCHAEMIC NEUROPATHY, SUICIDAL IDEATION, NAUSEA, VOMITING]

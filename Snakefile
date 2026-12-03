@@ -12,6 +12,8 @@ rule all:
         "results/tables/lead_lag.csv",
         "results/tables/evidence_scorecard.csv",
         "results/figures/fig13_evidence_scorecard.png",
+        "results/tables/confirmatory_summary.csv",
+        "results/figures/fig15_interrupted_time_series.png",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -47,6 +49,22 @@ rule fetch_attention:
         cms="data/processed/medicare_partd_claims.csv",
     script:
         "workflow/scripts/fetch_attention.py"
+
+rule fetch_canada:
+    """Canada Vigilance extract (second database), reduced to 2x2 counts."""
+    output:
+        counts="data/processed/canada_counts.csv",
+        meta="data/processed/canada_metadata.json",
+    script:
+        "workflow/scripts/fetch_canada.py"
+
+rule fetch_negative_controls:
+    """openFDA counts for pre-specified negative-control events."""
+    output:
+        totals="data/processed/negative_control_counts.csv",
+        timeseries="data/processed/negative_control_quarterly.csv",
+    script:
+        "workflow/scripts/fetch_negative_controls.py"
 
 rule score_signals:
     """Compute PRR, ROR, 95% CIs and signal flags."""
@@ -118,6 +136,40 @@ rule score_synthesis:
         summary="results/tables/evidence_scorecard_summary.csv",
     script:
         "workflow/scripts/score_synthesis.py"
+
+rule score_confirmatory:
+    """Pre-specified confirmatory analyses (paper/protocol.md)."""
+    input:
+        timeseries=rules.fetch_extra.output.timeseries,
+        nc_totals=rules.fetch_negative_controls.output.totals,
+        nc_timeseries=rules.fetch_negative_controls.output.timeseries,
+        cases=rules.fetch_cases.output.cases,
+        targeted=rules.fetch_counts.output.targeted,
+        signals=rules.score_signals.output.targeted,
+        canada=rules.fetch_canada.output.counts,
+    output:
+        negative_controls="results/tables/negative_controls.csv",
+        its="results/tables/interrupted_time_series.csv",
+        segments="results/tables/multiple_change_points.csv",
+        dedup="results/tables/dedup_suspect_sensitivity.csv",
+        canada="results/tables/replication_canada.csv",
+        summary="results/tables/confirmatory_summary.csv",
+    script:
+        "workflow/scripts/score_confirmatory.py"
+
+rule make_figures_confirmatory:
+    """Figures 14 and 15: negative controls, replication, interrupted time series."""
+    input:
+        negative_controls=rules.score_confirmatory.output.negative_controls,
+        canada=rules.score_confirmatory.output.canada,
+        its=rules.score_confirmatory.output.its,
+        segments=rules.score_confirmatory.output.segments,
+        timeseries=rules.fetch_extra.output.timeseries,
+    output:
+        fig14="results/figures/fig14_negative_controls_replication.png",
+        fig15="results/figures/fig15_interrupted_time_series.png",
+    script:
+        "workflow/scripts/make_figures_confirmatory.py"
 
 rule make_figures_validation:
     """Figures 9 to 13: validation, attention, exposure and the scorecard."""

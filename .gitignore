@@ -8,3 +8,4 @@ venv/
 .env
 .DS_Store
 # The raw API cache is small and kept on purpose so results are reproducible.
+data/raw/canada/
