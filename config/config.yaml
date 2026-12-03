@@ -109,3 +109,16 @@ attention:
     LIRAGLUTIDE: [Liraglutide]
     DULAGLUTIDE: [Dulaglutide]
     EXENATIDE: [Exenatide, Exenatide Microspheres]
+
+# Biological plausibility is expert judgement, not computed. Written here so it
+# is visible, versioned and easy to challenge. "moderate" / "weak" / "strong".
+plausibility:
+  IMPAIRED GASTRIC EMPTYING:
+    grade: strong
+    reason: "Slowing gastric emptying is part of how GLP-1 receptor agonists work (vagal and direct gastric effects)."
+  OPTIC ISCHAEMIC NEUROPATHY:
+    grade: moderate
+    reason: "GLP-1 receptors are reported in the retina and optic nerve; proposed routes include changes in optic nerve head blood flow and rapid glucose lowering. Mechanism unproven."
+  SUICIDAL IDEATION:
+    grade: weak
+    reason: "GLP-1 receptors act in brain reward circuits, but no consistent mechanism for suicidality is established; obesity and depression are strongly linked."

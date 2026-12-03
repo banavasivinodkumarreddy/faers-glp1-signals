@@ -1,0 +1,51 @@
+drug,event,criterion,bradford_hill,verdict,evidence
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Strength,Strength,supports,ROR 92.7 (95% CI 85.3 to 100.9); IC025 5.70
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Health-professional reports,Consistency,supports,ROR 105.6 (lower CI 94.3) from 434 clinician reports
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Diabetes-drug comparator,Consistency,supports,ROR 104.8 (lower CI 64.8) vs DPP-4 and SGLT2
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Within GLP-1 class,Specificity,supports,ROR 13.5 vs other GLP-1 drugs (clinicians only 8.3)
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Present before the reporting surge,Temporality,supports,Surge from 2024Q3; ROR just before it 3.8 (lower CI 2.2); stable signal since 2024Q1
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Attention-driven reporting,Temporality,against,Wikipedia attention predicts reports (Granger p=0.000); peak correlation at lag 1 months
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Case quality,Coherence,supports,829 cases after removing 43 duplicates; 99% drug as suspect; 51% from clinicians
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Alternative drug explanations,Coherence,supports,1% of cases also list a drug known to cause or mimic the event
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Time to onset,Temporality,mixed,"median 256 days (n=294); Weibull shape 0.83 (0.74 to 0.95); without same-day onsets 1.13 (1.04 to 1.23), late (hazard rises)"
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Biological plausibility (expert),Plausibility,mixed,GLP-1 receptors are reported in the retina and optic nerve; proposed routes include changes in optic nerve head blood flow and rapid glucose lowering. Mechanism unproven.
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Strength,Strength,supports,ROR 6.7 (95% CI 5.7 to 7.9); IC025 2.37
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Health-professional reports,Consistency,supports,ROR 23.6 (lower CI 18.0) from 55 clinician reports
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Diabetes-drug comparator,Consistency,supports,ROR 11.4 (lower CI 6.9) vs DPP-4 and SGLT2
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Within GLP-1 class,Specificity,against,ROR 0.3 vs other GLP-1 drugs (clinicians only 0.6)
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Present before the reporting surge,Temporality,against,Surge from 2025Q1; ROR just before it 0.7 (lower CI 0.3); stable signal since 2025Q1
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Attention-driven reporting,Temporality,against,Wikipedia attention predicts reports (Granger p=0.007); peak correlation at lag 2 months
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Case quality,Coherence,supports,146 cases after removing 6 duplicates; 99% drug as suspect; 38% from clinicians
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Alternative drug explanations,Coherence,supports,0% of cases also list a drug known to cause or mimic the event
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Time to onset,Temporality,mixed,"median 166 days (n=38); Weibull shape 0.58 (0.46 to 1.04); without same-day onsets 0.65 (0.52 to 1.32), constant (no clear pattern)"
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,Biological plausibility (expert),Plausibility,mixed,GLP-1 receptors are reported in the retina and optic nerve; proposed routes include changes in optic nerve head blood flow and rapid glucose lowering. Mechanism unproven.
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Strength,Strength,supports,ROR 93.2 (95% CI 89.5 to 97.0); IC025 5.77
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Health-professional reports,Consistency,supports,ROR 31.5 (lower CI 28.0) from 320 clinician reports
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Diabetes-drug comparator,Consistency,supports,ROR 76.2 (lower CI 62.9) vs DPP-4 and SGLT2
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Within GLP-1 class,Specificity,supports,ROR 2.9 vs other GLP-1 drugs (clinicians only 2.1)
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Present before the reporting surge,Temporality,supports,Surge from 2024Q3; ROR just before it 24.0 (lower CI 21.5); stable signal since 2018Q3
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention predicts reports (Granger p=0.913); peak correlation at lag -4 months
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Case quality,Coherence,mixed,3837 cases after removing 39 duplicates; 99% drug as suspect; 8% from clinicians
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Alternative drug explanations,Coherence,supports,8% of cases also list a drug known to cause or mimic the event
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Time to onset,Temporality,supports,"median 88 days (n=1712); Weibull shape 0.51 (0.50 to 0.53); without same-day onsets 0.79 (0.76 to 0.83), early (hazard falls)"
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Biological plausibility (expert),Plausibility,supports,Slowing gastric emptying is part of how GLP-1 receptor agonists work (vagal and direct gastric effects).
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Strength,Strength,supports,ROR 18.6 (95% CI 17.7 to 19.6); IC025 3.88
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Health-professional reports,Consistency,supports,ROR 20.6 (lower CI 16.7) from 93 clinician reports
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Diabetes-drug comparator,Consistency,supports,ROR 20.3 (lower CI 16.7) vs DPP-4 and SGLT2
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Within GLP-1 class,Specificity,against,ROR 0.4 vs other GLP-1 drugs (clinicians only 1.0)
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Present before the reporting surge,Temporality,supports,Surge from 2024Q3; ROR just before it 15.4 (lower CI 13.5); stable signal since 2022Q3
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention predicts reports (Granger p=0.536); peak correlation at lag -5 months
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Case quality,Coherence,mixed,1676 cases after removing 19 duplicates; 97% drug as suspect; 5% from clinicians
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Alternative drug explanations,Coherence,supports,7% of cases also list a drug known to cause or mimic the event
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Time to onset,Temporality,supports,"median 77 days (n=424); Weibull shape 0.66 (0.61 to 0.73); without same-day onsets 0.87 (0.79 to 0.97), early (hazard falls)"
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Biological plausibility (expert),Plausibility,supports,Slowing gastric emptying is part of how GLP-1 receptor agonists work (vagal and direct gastric effects).
+SEMAGLUTIDE,SUICIDAL IDEATION,Strength,Strength,mixed,ROR 2.1 (95% CI 2.0 to 2.3); IC025 0.95
+SEMAGLUTIDE,SUICIDAL IDEATION,Health-professional reports,Consistency,supports,ROR 3.7 (lower CI 3.4) from 376 clinician reports
+SEMAGLUTIDE,SUICIDAL IDEATION,Diabetes-drug comparator,Consistency,supports,ROR 4.5 (lower CI 3.9) vs DPP-4 and SGLT2
+SEMAGLUTIDE,SUICIDAL IDEATION,Within GLP-1 class,Specificity,supports,ROR 3.3 vs other GLP-1 drugs (clinicians only 2.4)
+SEMAGLUTIDE,SUICIDAL IDEATION,Present before the reporting surge,Temporality,against,Surge from 2022Q4; ROR just before it 0.6 (lower CI 0.5); stable signal since 2023Q3
+SEMAGLUTIDE,SUICIDAL IDEATION,Attention-driven reporting,Temporality,mixed,Wikipedia attention predicts reports (Granger p=0.388); peak correlation at lag 3 months
+SEMAGLUTIDE,SUICIDAL IDEATION,Case quality,Coherence,supports,736 cases after removing 44 duplicates; 92% drug as suspect; 48% from clinicians
+SEMAGLUTIDE,SUICIDAL IDEATION,Alternative drug explanations,Coherence,against,25% of cases also list a drug known to cause or mimic the event
+SEMAGLUTIDE,SUICIDAL IDEATION,Time to onset,Temporality,supports,"median 23 days (n=225); Weibull shape 0.54 (0.50 to 0.59); without same-day onsets 0.72 (0.65 to 0.81), early (hazard falls)"
+SEMAGLUTIDE,SUICIDAL IDEATION,Biological plausibility (expert),Plausibility,against,"GLP-1 receptors act in brain reward circuits, but no consistent mechanism for suicidality is established; obesity and depression are strongly linked."
