@@ -38,6 +38,24 @@ events:
     - HYPOGLYCAEMIA
     - THYROID CANCER
 
+# Restricted comparator: other glucose-lowering drugs (DPP-4 and SGLT2
+# inhibitors). Comparing within diabetes drugs reduces confounding by
+# indication. FAERS stores some as salts, so both spellings are listed.
+comparator_drugs:
+  - SITAGLIPTIN
+  - SITAGLIPTIN PHOSPHATE
+  - LINAGLIPTIN
+  - SAXAGLIPTIN
+  - SAXAGLIPTIN HYDROCHLORIDE
+  - ALOGLIPTIN
+  - ALOGLIPTIN BENZOATE
+  - EMPAGLIFLOZIN
+  - DAPAGLIFLOZIN
+  - DAPAGLIFLOZIN PROPANEDIOL
+  - CANAGLIFLOZIN
+  - ERTUGLIFLOZIN
+  - ERTUGLIFLOZIN PIDOLATE
+
 # Quarterly reporting trend for a few debated pairs (stimulated reporting check)
 trend_drugs:
   - SEMAGLUTIDE

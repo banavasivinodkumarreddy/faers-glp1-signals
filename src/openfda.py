@@ -43,6 +43,12 @@ def drug_clause(drug: str) -> str:
     return f"patient.drug.activesubstance.activesubstancename.exact:{phrase(drug)}"
 
 
+def drugs_clause(drugs: list[str]) -> str:
+    """Match a report that mentions ANY of the listed active substances."""
+    return ("patient.drug.activesubstance.activesubstancename.exact:("
+            + "+".join(phrase(d) for d in drugs) + ")")
+
+
 def event_clause(event: str) -> str:
     return f"patient.reaction.reactionmeddrapt.exact:{phrase(event)}"
 
