@@ -67,7 +67,7 @@ pd.DataFrame(screen).to_csv(out.screen, index=False)
 # ---- reports per quarter -----------------------------------------------------
 q_rows = []
 for d in drugs:
-    res = fda.count(fda.build_search(window, fda.drug_clause(d)), "receivedate", limit=1000)
+    res = fda.count(fda.build_search(window, fda.drug_clause(d)), "receivedate", limit=None)
     # count=receivedate gives daily counts; roll up to quarters here.
     for r in res:
         q_rows.append(dict(drug=d, date=r["time"], reports=r["count"]))
@@ -76,6 +76,20 @@ if not q.empty:
     q["quarter"] = pd.to_datetime(q["date"], format="%Y%m%d").dt.to_period("Q").astype(str)
     q = q.groupby(["drug", "quarter"], as_index=False)["reports"].sum()
 q.to_csv(out.quarterly, index=False)
+
+# ---- reports per quarter for a few debated drug/event pairs ------------------
+# Lets us SEE stimulated reporting: does reporting jump after publicity?
+e_rows = []
+for d in cfg["trend_drugs"]:
+    for e in cfg["trend_events"]:
+        res = fda.count(fda.build_search(window, fda.drug_clause(d), fda.event_clause(e)),
+                        "receivedate", limit=None)
+        for r in res:
+            e_rows.append(dict(drug=d, event=e, date=r["time"], reports=r["count"]))
+et = pd.DataFrame(e_rows)
+et["quarter"] = pd.to_datetime(et["date"], format="%Y%m%d").dt.to_period("Q").astype(str)
+et.groupby(["drug", "event", "quarter"], as_index=False)["reports"].sum().to_csv(
+    out.event_trend, index=False)
 
 meta = dict(date_start=cfg["date_start"], date_end=cfg["date_end"],
             openfda_last_updated=fda.last_updated(),

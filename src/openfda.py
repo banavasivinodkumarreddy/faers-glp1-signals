@@ -89,9 +89,13 @@ def total(search: str) -> int:
     return int(data["meta"]["results"]["total"])
 
 
-def count(search: str, field: str, limit: int = 100) -> list[dict]:
-    """Top values of `field` among matching reports, as [{'term','count'}]."""
-    url = f"{BASE_URL}?search={search}&count={field}&limit={limit}"
+def count(search: str, field: str, limit: int | None = 100) -> list[dict]:
+    """Top values of `field` among matching reports, as [{'term','count'}].
+
+    Without an API key openFDA refuses limit=1000, so keep limit <= 500.
+    For date fields pass limit=None: openFDA then returns the full daily series.
+    """
+    url = f"{BASE_URL}?search={search}&count={field}" + (f"&limit={limit}" if limit else "")
     return _get(url).get("results", [])
 
 

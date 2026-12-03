@@ -1,0 +1,23 @@
+{
+  "date_start": "20150101",
+  "date_end": "20260630",
+  "openfda_last_updated": "2026-10-28",
+  "total_reports": {
+    "all": 15710824,
+    "hcp": 7605871
+  },
+  "drug_reports": {
+    "all|SEMAGLUTIDE": 100910,
+    "all|LIRAGLUTIDE": 34718,
+    "all|TIRZEPATIDE": 160954,
+    "all|DULAGLUTIDE": 88293,
+    "all|EXENATIDE": 32773,
+    "hcp|SEMAGLUTIDE": 32055,
+    "hcp|LIRAGLUTIDE": 12600,
+    "hcp|TIRZEPATIDE": 13034,
+    "hcp|DULAGLUTIDE": 14264,
+    "hcp|EXENATIDE": 5588
+  },
+  "drug_field": "patient.drug.activesubstance.activesubstancename",
+  "event_field": "patient.reaction.reactionmeddrapt (MedDRA Preferred Term)"
+}

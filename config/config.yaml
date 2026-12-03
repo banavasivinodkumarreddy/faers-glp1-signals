@@ -38,6 +38,15 @@ events:
     - HYPOGLYCAEMIA
     - THYROID CANCER
 
+# Quarterly reporting trend for a few debated pairs (stimulated reporting check)
+trend_drugs:
+  - SEMAGLUTIDE
+  - TIRZEPATIDE
+trend_events:
+  - IMPAIRED GASTRIC EMPTYING
+  - OPTIC ISCHAEMIC NEUROPATHY
+  - SUICIDAL IDEATION
+
 # Untargeted screen: how many of each drug's most-reported events to test.
 screen_top_n: 100
 
