@@ -81,3 +81,39 @@ def test_granger_detects_predictive_series():
     assert granger_f(x, y)["p_value"] < 0.01      # x's past predicts y
     noise = np.exp(np.cumsum(rng.normal(0, 0.3, 150))) * 100
     assert granger_f(noise, y)["p_value"] > 0.01  # unrelated series does not
+
+
+# ---- confirmatory methods (paper/protocol.md) ---------------------------------
+from src.confirmatory import binary_segmentation, poisson_glm, segmented_its  # noqa: E402
+
+
+def test_poisson_glm_recovers_known_rate():
+    rng = np.random.default_rng(1)
+    n = np.full(400, 1000.0)
+    x = rng.normal(size=400)
+    y = rng.poisson(n * np.exp(-4 + 0.5 * x))
+    X = np.column_stack([np.ones_like(x), x])
+    beta, se, disp, _ = poisson_glm(y, X, np.log(n))
+    assert abs(beta[0] + 4) < 0.05 and abs(beta[1] - 0.5) < 0.05
+    assert disp == pytest.approx(1.0, abs=0.25)
+
+
+def test_segmented_its_finds_level_jump_not_slope():
+    n = np.full(24, 5000.0)
+    rate = np.where(np.arange(24) >= 12, 0.004, 0.001)
+    a = n * rate
+    res = segmented_its(a, n, 12)
+    assert res["level_change_RR"] == pytest.approx(4.0, rel=1e-3)
+    assert res["slope_change_RR"] == pytest.approx(1.0, rel=1e-3)
+
+
+def test_binary_segmentation_two_steps():
+    n = np.full(30, 1000.0)
+    a = np.concatenate([np.full(10, 5.0), np.full(10, 20.0), np.full(10, 80.0)])
+    found = binary_segmentation(a, n)
+    assert [f["index"] for f in found] == [10, 20]
+
+
+def test_binary_segmentation_ignores_flat_series():
+    n = np.full(30, 1000.0)
+    assert binary_segmentation(np.full(30, 10.0), n) == []
