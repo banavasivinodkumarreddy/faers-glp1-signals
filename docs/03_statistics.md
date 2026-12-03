@@ -88,4 +88,4 @@ Columns `signal_evans` and `signal_ror` in `results/tables/` hold these flags.
 * **Bayesian methods** shrink unstable ratios from small counts toward 1. The FDA has used the **multi-item gamma Poisson shrinker (MGPS / EBGM)**, and the WHO Uppsala Monitoring Centre uses the **information component (IC)** from a Bayesian neural network approach (BCPNN). They are a natural next step for this repo.
 * **Restricting the comparator** (for example only other diabetes drugs such as DPP-4 inhibitors or SGLT2 inhibitors) reduces confounding by indication.
 
-Next: [Part 4. Interview questions](04_interview_qa.md)
+Next: [Part 4. Reading the results](04_results_walkthrough.md)
