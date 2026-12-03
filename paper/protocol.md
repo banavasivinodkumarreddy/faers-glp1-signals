@@ -67,4 +67,10 @@ All four analyses go into the paper and the README whatever they show, including
 
 ## Deviations
 
-None yet. Any change will be logged here with the date and the reason.
+Logged on 3 December 2026, after running the analyses. None changes a decision rule.
+
+1. **Canada Vigilance drug matching.** The protocol did not say how to find a drug in the Canadian files. Reports were matched on the product ingredient table OR the reported drug name containing the ingredient or a brand name (Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound). Only suspect drugs were counted. The counts were identical with and without the name match.
+2. **Canada Vigilance window.** All reports in the extract (data to 31 July 2026) were used, as the protocol says. This is a slightly longer window than FAERS (to 30 June 2026).
+3. **Interrupted time series not estimable.** Tirzepatide and NAION had only 2 reports before the July 2024 date. A level change from a rate of almost zero cannot be estimated, so the result is reported as "not estimable" (rule: fewer than 3 reports before the date) rather than as an enormous rate ratio.
+4. **Discordant replication.** The protocol defined "replicated" and "not testable" but not the case where Canada shows a signal that FAERS does not. Tirzepatide and suicidal ideation is that case (4 Canadian cases, ROR 4.1, FAERS ROR 0.79). It is labelled "signal in Canada only (discordant)", not as a replication.
+5. **Independence of the two databases.** Not foreseen in the protocol: manufacturers send serious Canadian cases to the FDA as foreign reports, so some Canadian cases are also in FAERS. The replication is therefore partly, not fully, independent.

@@ -28,7 +28,7 @@ jobs:
         run: >
           snakemake -c1 --rerun-triggers mtime --forcerun
           score_signals score_extra score_validation score_attention
-          score_synthesis make_figures make_figures_validation
+          score_synthesis make_figures make_figures_validation score_confirmatory make_figures_confirmatory
 
       - name: Results must match what is committed
         run: git diff --exit-code -- results/tables

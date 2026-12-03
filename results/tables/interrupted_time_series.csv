@@ -1,0 +1,6 @@
+drug,event,interruption,external_event,first_quarter,last_quarter,pre_periods,post_periods,dispersion,dof,n_periods,pre_trend_RR,pre_trend_lo,pre_trend_hi,pre_trend_p,level_change_RR,level_change_lo,level_change_hi,level_change_p,slope_change_RR,slope_change_lo,slope_change_hi,slope_change_p,note,level_change_supported
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,2023Q3,Gastroparesis lawsuits and media coverage,2018Q1,2026Q1,22,11,17.1203,29.0,33,0.9922,0.8436,1.167,0.9225,5.7883,1.1813,28.3632,0.0315,1.1602,0.9763,1.3788,0.0888,,True
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,2023Q3,Gastroparesis lawsuits and media coverage,2019Q4,2026Q1,15,11,16.1164,22.0,26,1.3323,0.3215,5.522,0.6796,1.9427,0.1006,37.5303,0.6464,0.7721,0.1859,3.207,0.71,,False
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,2024Q3,JAMA Ophthalmology cohort study,2018Q1,2026Q1,26,7,5.5578,29.0,33,1.0651,0.8176,1.3876,0.6294,13.4773,1.488,122.0714,0.0223,1.1887,0.8927,1.5829,0.2268,,True
+TIRZEPATIDE,OPTIC ISCHAEMIC NEUROPATHY,2024Q3,JAMA Ophthalmology cohort study,2019Q4,2026Q1,19,7,,,26,,,,,,,,,,,,,not estimable: fewer than 3 reports before interruption,False
+SEMAGLUTIDE,SUICIDAL IDEATION,2023Q3,EMA safety committee review,2018Q1,2026Q1,22,11,6.7195,29.0,33,1.1265,0.9825,1.2917,0.0855,2.5637,0.98,6.7069,0.0547,0.7635,0.6541,0.8912,0.0013,,False

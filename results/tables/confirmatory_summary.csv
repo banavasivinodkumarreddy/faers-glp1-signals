@@ -1,0 +1,18 @@
+analysis,rule,result,decision
+Negative controls,Two or more of 16 combinations meet Evans or show fold >= 5 with inflation >= 3.9,0 of 16 break the rule,method passes falsification test
+ITS Semaglutide + impaired gastric emptying at 2023Q3,Level change 95% CI excludes 1,level RR 5.79 (1.18 to 28.36),change at external date supported
+ITS Tirzepatide + impaired gastric emptying at 2023Q3,Level change 95% CI excludes 1,level RR 1.94 (0.10 to 37.53),no level change at external date
+ITS Semaglutide + optic ischaemic neuropathy at 2024Q3,Level change 95% CI excludes 1,level RR 13.48 (1.49 to 122.07),change at external date supported
+ITS Tirzepatide + optic ischaemic neuropathy at 2024Q3,Level change 95% CI excludes 1,1 reports before the date,not estimable
+ITS Semaglutide + suicidal ideation at 2023Q3,Level change 95% CI excludes 1,level RR 2.56 (0.98 to 6.71),no level change at external date
+Dedup suspect Semaglutide + impaired gastric emptying,Lower 95% bound above 1,"ROR 91.7 (88.1 to 95.4), 3837 cases",robust
+Dedup suspect Semaglutide + optic ischaemic neuropathy,Lower 95% bound above 1,"ROR 85.5 (78.5 to 93.0), 828 cases",robust
+Dedup suspect Semaglutide + suicidal ideation,Lower 95% bound above 1,"ROR 2.0 (1.8 to 2.1), 724 cases",robust
+Dedup suspect Tirzepatide + impaired gastric emptying,Lower 95% bound above 1,"ROR 18.1 (17.2 to 19.1), 1652 cases",robust
+Dedup suspect Tirzepatide + optic ischaemic neuropathy,Lower 95% bound above 1,"ROR 6.4 (5.4 to 7.6), 146 cases",robust
+Canada Semaglutide + impaired gastric emptying,"Lower 95% bound above 1, at least 3 cases","ROR 72.7 (54.9 to 96.1), 61 cases",replicated
+Canada Semaglutide + optic ischaemic neuropathy,"Lower 95% bound above 1, at least 3 cases","ROR 135.9 (80.5 to 229.6), 20 cases",replicated
+Canada Semaglutide + suicidal ideation,"Lower 95% bound above 1, at least 3 cases","ROR 3.4 (2.6 to 4.5), 56 cases",replicated
+Canada Tirzepatide + impaired gastric emptying,"Lower 95% bound above 1, at least 3 cases","ROR 83.0 (34.0 to 202.6), 5 cases",replicated
+Canada Tirzepatide + optic ischaemic neuropathy,"Lower 95% bound above 1, at least 3 cases",0 cases,not testable
+Canada Tirzepatide + suicidal ideation,"Lower 95% bound above 1, at least 3 cases","ROR 4.1 (1.5 to 10.9), 4 cases",signal in Canada only (discordant)
