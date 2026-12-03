@@ -2,7 +2,7 @@
 
 **Author:** Vinod Kumar Reddy Banavasi (ORCID [0009-0007-0899-8927](https://orcid.org/0009-0007-0899-8927)), MS Biotechnology program, Morsani College of Medicine, University of South Florida, Tampa, FL, USA.
 
-**Article type:** Research letter (disproportionality analysis of individual case safety reports), reported following READUS-PV [1] ([checklist](READUS-PV_checklist.md)). Analysis plan for the confirmatory analyses registered on OSF (https://osf.io/6ecg4). Every number is produced by the public pipeline (https://github.com/banavasivinodkumarreddy/faers-glp1-signals) and traceable to a file in `results/tables/`.
+**Article type:** Research letter (disproportionality analysis of individual case safety reports), reported following READUS-PV [1] (checklist in the GitHub repository, paper/READUS-PV_checklist.md). Analysis plan for the confirmatory analyses registered on OSF (https://osf.io/6ecg4). Every number is produced by the public pipeline (https://github.com/banavasivinodkumarreddy/faers-glp1-signals) and traceable to a file in `results/tables/`.
 
 **Keywords:** pharmacovigilance; disproportionality analysis; stimulated reporting; GLP-1 receptor agonists; semaglutide; tirzepatide; NAION; FAERS; Canada Vigilance
 
