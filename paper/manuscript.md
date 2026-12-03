@@ -118,11 +118,11 @@ Two methodological points generalise. First, a whole-period ROR conflates eviden
 
 ## Declarations
 
-**Funding:** This study received no funding.
+**Funding:** This study received no funding. Neither the author nor his institution received payment or services from a third party for any aspect of the submitted work.
 
-**Competing interests:** The author declares no competing interests.
+**Competing interests:** The author declares no competing interests. Neither the author nor his institution received payments or services in the past 36 months from a third party that could be perceived to influence, or give the appearance of potentially influencing, the submitted work.
 
-**Ethics:** This study used only openly available, de-identified data (FAERS via openFDA, Canada Vigilance, Wikimedia, PubMed and CMS Medicare Part D aggregate data); ethics approval and consent were not required.
+**Ethics:** This study used only openly available, de-identified data (FAERS via openFDA, Canada Vigilance, Wikimedia, PubMed and CMS Medicare Part D aggregate data); ethics approval and consent were not required. All relevant ethical guidelines were followed. No clinical trial is described.
 
 **Data availability:** all code, data extracts, cached API responses, figures and tables at https://github.com/banavasivinodkumarreddy/faers-glp1-signals (MIT licence). The confirmatory analyses followed a protocol committed before they were run (`paper/protocol.md`, commit 3c3e6c5); earlier analyses were exploratory, as the commit history shows. Registered retrospectively on OSF Registries (https://osf.io/6ecg4), as the plan was registered after the analyses ran. Canada Vigilance data are published by Health Canada under the Open Government Licence (Canada).
 
