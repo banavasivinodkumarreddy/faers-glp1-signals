@@ -195,4 +195,69 @@ fig.suptitle("When were these events reported? Sudden jumps often follow news, s
 fig.tight_layout()
 fig.savefig(out.event_trend)
 plt.close(fig)
+# ---------------------------------------------------------------- figure 7 ---
+# Does the signal survive when the comparator is other diabetes drugs?
+cm = pd.read_csv(inp.comparator).set_index(["event", "drug"])
+fig, axes = plt.subplots(1, len(DRUGS), figsize=(13, 0.3 * len(events) + 1.8), sharey=True)
+for ax, d in zip(axes, DRUGS):
+    for i, e in enumerate(events):
+        r = cm.loc[(e, d)]
+        ax.plot([r.ROR_lo_all_drugs, r.ROR_hi_all_drugs], [i - 0.15] * 2, color="#c2c2c2", lw=1.5)
+        ax.plot(r.ROR_all_drugs, i - 0.15, "o", color="#c2c2c2", ms=4)
+        ax.plot([r.ROR_lo_vs_diabetes_drugs, r.ROR_hi_vs_diabetes_drugs], [i + 0.15] * 2,
+                color=COLOR[d], lw=1.5)
+        ax.plot(r.ROR_vs_diabetes_drugs, i + 0.15, MARKER[d], color=COLOR[d], ms=4.5,
+                mec="white", mew=0.6)
+    ax.axvline(1, color=MUTED, lw=1, ls="--")
+    ax.set_xscale("log")
+    ax.set_xlim(0.02, 300)
+    ax.grid(axis="x", color=GRID, lw=0.5)
+    ax.set_title(nice(d), fontsize=9, color=INK, loc="left")
+    ax.set_xlabel("ROR (log scale)")
+axes[0].set_yticks(range(len(events)), [e.capitalize() for e in events])
+axes[0].invert_yaxis()
+from matplotlib.lines import Line2D  # noqa: E402
+fig.legend(handles=[Line2D([], [], color="#c2c2c2", marker="o", label="vs all other drugs"),
+                    Line2D([], [], color=INK, marker="o", label="vs DPP-4 and SGLT2 inhibitors only")],
+           loc="upper right", frameon=False, ncol=2, fontsize=8, bbox_to_anchor=(1, 1.0))
+fig.tight_layout(rect=(0, 0, 1, 0.95))
+fig.suptitle("Changing the comparator. Signals that vanish against other diabetes drugs were likely driven by the disease",
+             x=0.01, y=0.99, ha="left", fontsize=10, color=INK)
+fig.savefig(out.comparator_fig)
+plt.close(fig)
+
+# ---------------------------------------------------------------- figure 8 ---
+# Time to signal: the first quarter a reviewer watching cumulative FAERS data
+# would have seen the ROR rule met, for each drug and event.
+tts = pd.read_csv(inp.tts)
+fig, ax = plt.subplots(figsize=(8, 0.34 * len(events) + 1.6))
+qs = pd.period_range(f"{cfg['date_start'][:4]}Q1", "2026Q2", freq="Q")
+qpos = {str(k): k.year + (k.quarter - 1) / 4 for k in qs}
+for j, d in enumerate(DRUGS):
+    s = tts[tts.drug == d].set_index("event")
+    for i, e in enumerate(events):
+        fq = s.loc[e, "first_signal_quarter"]
+        sq = s.loc[e, "stable_signal_quarter"]
+        yy = i + (j - 2) * 0.13
+        if isinstance(fq, str) and isinstance(sq, str) and fq != sq:
+            # hollow = first flagged, filled = flagged for good; line = flickering period
+            ax.plot([qpos[fq], qpos[sq]], [yy, yy], color=COLOR[d], lw=1, alpha=0.6)
+            ax.plot(qpos[fq], yy, MARKER[d], mfc="white", mec=COLOR[d], ms=5, mew=1)
+        if isinstance(sq, str):
+            ax.plot(qpos[sq], yy, MARKER[d], color=COLOR[d], ms=5, mec="white", mew=0.6,
+                    label=nice(d))
+ax.set_yticks(range(len(events)), [e.capitalize() for e in events])
+ax.invert_yaxis()
+ax.grid(axis="x", color=GRID, lw=0.5)
+ax.set_xlabel("Quarter the cumulative ROR lower 95% CI first exceeded 1 (with at least 3 reports)")
+h, l = ax.get_legend_handles_labels()
+uniq = dict(zip(l, h))
+ax.legend(uniq.values(), uniq.keys(), frameon=False, fontsize=8, loc="upper left",
+          bbox_to_anchor=(1.01, 1))
+ax.set_title("Time to signal. When would routine FAERS monitoring first have flagged each pair?\n"
+             "Filled = flagged for good. Hollow = first flagged, then switched off again. No dot = not flagged at the end.\n"
+             "Data start in 2015, so older drugs show 2015 for anything already known",
+             loc="left", fontsize=10, color=INK)
+fig.savefig(out.tts_fig)
+plt.close(fig)
 print("Figures written.")
