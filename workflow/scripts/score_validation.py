@@ -65,6 +65,9 @@ for (drug, event), g in dedup.groupby(["drug", "event"], sort=False):
     out_known = g.event_outcome.isin(["1", "2", "3", "4", "5"])
     tto = [time_to_onset_days(s, e) for s, e in zip(g.drug_start, g.event_date)]
     w = weibull_tto(tto)
+    # Sensitivity: day-0 onsets are often a data artefact (start date copied
+    # into event date), so refit without them.
+    w0 = weibull_tto([x for x in tto if x is not None and x > 0])
     conf = g.all_substances.map(lambda s: has_any(s, CONFOUNDERS.get(event, [])))
     rows.append(dict(
         drug=drug, event=event, reports=raw_n, after_dedup=len(g),
@@ -85,6 +88,9 @@ for (drug, event), g in dedup.groupby(["drug", "event"], sort=False):
         pct_with_confounder_drug=100 * conf.mean(),
         tto_n=w["n"], tto_median_days=w["median_days"], weibull_shape=w["shape"],
         weibull_shape_lo=w["shape_lo"], weibull_shape_hi=w["shape_hi"], tto_pattern=w["pattern"],
+        pct_tto_day0=100 * np.mean([x == 0 for x in tto if x is not None]) if w["n"] else np.nan,
+        weibull_shape_no_day0=w0["shape"], weibull_shape_no_day0_lo=w0["shape_lo"],
+        weibull_shape_no_day0_hi=w0["shape_hi"], tto_pattern_no_day0=w0["pattern"],
     ))
 review = pd.DataFrame(rows)
 review.round(2).to_csv(out.review, index=False)
