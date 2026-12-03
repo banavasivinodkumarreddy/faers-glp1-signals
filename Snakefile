@@ -7,6 +7,7 @@ rule all:
     input:
         "results/tables/signals_summary.csv",
         "results/figures/fig1_forest_targeted.png",
+        "results/tables/time_to_signal.csv",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -18,6 +19,14 @@ rule fetch_counts:
         meta="data/processed/fetch_metadata.json",
     script:
         "workflow/scripts/fetch_counts.py"
+
+rule fetch_extra:
+    """Counts for the diabetes-drug comparator and the time-to-signal analysis."""
+    output:
+        comparator="data/processed/comparator_counts.csv",
+        timeseries="data/processed/quarterly_pair_counts.csv",
+    script:
+        "workflow/scripts/fetch_extra.py"
 
 rule score_signals:
     """Compute PRR, ROR, 95% CIs and signal flags."""
@@ -31,13 +40,29 @@ rule score_signals:
     script:
         "workflow/scripts/score_signals.py"
 
+rule score_extra:
+    """Diabetes-drug comparator ROR and cumulative time to signal."""
+    input:
+        targeted=rules.score_signals.output.targeted,
+        comparator=rules.fetch_extra.output.comparator,
+        timeseries=rules.fetch_extra.output.timeseries,
+    output:
+        comparator="results/tables/comparator_signals.csv",
+        tts="results/tables/time_to_signal.csv",
+        curves="results/tables/cumulative_ror_by_quarter.csv",
+    script:
+        "workflow/scripts/score_extra.py"
+
 rule make_figures:
-    """Draw the six figures used in the README."""
+    """Draw the eight figures used in the README."""
     input:
         targeted=rules.score_signals.output.targeted,
         screen=rules.score_signals.output.screen,
         quarterly=rules.fetch_counts.output.quarterly,
         event_trend=rules.fetch_counts.output.event_trend,
+        comparator=rules.score_extra.output.comparator,
+        tts=rules.score_extra.output.tts,
+        curves=rules.score_extra.output.curves,
     output:
         forest="results/figures/fig1_forest_targeted.png",
         heatmap="results/figures/fig2_heatmap_ror.png",
@@ -45,5 +70,7 @@ rule make_figures:
         sensitivity="results/figures/fig4_hcp_sensitivity.png",
         screen_fig="results/figures/fig5_untargeted_screen.png",
         event_trend="results/figures/fig6_event_trends.png",
+        comparator_fig="results/figures/fig7_comparator.png",
+        tts_fig="results/figures/fig8_time_to_signal.png",
     script:
         "workflow/scripts/make_figures.py"
