@@ -83,9 +83,40 @@ Columns `signal_evans` and `signal_ror` in `results/tables/` hold these flags.
 * The size of the ROR is not a ranking of danger. Rare events reported in a burst can have huge RORs.
 * We tested many drug and event pairs. A few will pass the rule by chance. We did not correct for multiple testing, which is common in screening but worth saying out loud.
 
-## 3.7 Other methods you should know exist
+## 3.7 A Bayesian measure: the information component (IC)
 
-* **Bayesian methods** shrink unstable ratios from small counts toward 1. The FDA has used the **multi-item gamma Poisson shrinker (MGPS / EBGM)**, and the WHO Uppsala Monitoring Centre uses the **information component (IC)** from a Bayesian neural network approach (BCPNN). They are a natural next step for this repo.
-* **Restricting the comparator** (for example only other diabetes drugs such as DPP-4 inhibitors or SGLT2 inhibitors) reduces confounding by indication.
+RORs from small counts jump around. Three reports can give an ROR of 50. Bayesian methods fix this with **shrinkage**: they pull estimates from small counts toward "no association" until the evidence piles up.
+
+The WHO Uppsala Monitoring Centre (which runs VigiBase, the global database) uses the **information component**:
+
+* Expected count if drug and event were unrelated: `E = (a+b)(a+c) / N`
+* `IC = log2( (a + 0.5) / (E + 0.5) )`
+* `IC025 = IC - 3.3(a+0.5)^-0.5 - 2(a+0.5)^-1.5`, the lower end of a 95% credibility interval (a closed form approximation published by Norén and colleagues in 2013)
+* **Signal if IC025 > 0**
+
+Read IC as "how many doublings more reports than expected". IC = 1 means twice as many, IC = 3 means eight times. The `+0.5` is the shrinkage: with 2 observed and 0.2 expected, the raw ratio is 10, but the IC lower bound stays below 0. The unit test `test_ic_shrinks_small_counts` shows exactly this.
+
+The FDA's equivalent is **EBGM** (empirical Bayes geometric mean, from the multi-item gamma Poisson shrinker). It needs a model fitted across all drug and event pairs in the database, which is beyond what this repo downloads, so IC was used instead.
+
+In this project the IC and ROR rules agreed on every one of the 85 targeted pairs, because the counts are large. Shrinkage matters most for rare events and new drugs.
+
+## 3.8 Changing the comparator
+
+"All other drugs" mixes chemotherapy, antidepressants, vaccines and everything else. Diabetes problems will always look over-reported for diabetes drugs. A **restricted comparator** asks a sharper question:
+
+> Among diabetes drugs, is this event reported more often with a GLP-1 drug than with DPP-4 or SGLT2 inhibitors?
+
+Here `c` and `d` come from reports that mention a DPP-4 inhibitor (sitagliptin, linagliptin, saxagliptin, alogliptin) or an SGLT2 inhibitor (empagliflozin, dapagliflozin, canagliflozin, ertugliflozin) and **no** GLP-1 drug. FAERS stores some of these as salts ("sitagliptin phosphate"), so both spellings are searched.
+
+Caveat: semaglutide and tirzepatide are also used for weight loss in people without diabetes, while DPP-4 and SGLT2 inhibitors are not. So the restricted comparator fits liraglutide, dulaglutide and exenatide best.
+
+## 3.9 Time to signal
+
+All results above use the full 2015 to 2026 window. But a safety team watches data arrive over time. So we rebuild the 2x2 table **cumulatively**, one quarter at a time, and record:
+
+* the **first** quarter the ROR rule was met, and
+* the **stable** quarter, after which the signal never switched off again.
+
+This answers questions like "was this pattern visible before it made the news?". Code: `first_signal_quarter()` in `src/disproportionality.py`.
 
 Next: [Part 4. Reading the results](04_results_walkthrough.md)

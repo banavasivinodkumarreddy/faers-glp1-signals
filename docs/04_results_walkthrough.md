@@ -51,7 +51,31 @@ When you let the data choose, the strongest signals are often **not side effects
 
 This is the most useful lesson for an interview: an automated screen surfaces every kind of reporting pattern, and a human with domain knowledge has to sort pharmacology from noise.
 
-## 4.8 What I would not say
+## 4.8 Against other diabetes drugs (Figure 7)
+
+Swapping "all other drugs" for DPP-4 and SGLT2 inhibitors (204,324 comparator reports with no GLP-1 drug) changes the picture in instructive ways:
+
+* **Hypoglycaemia flips.** Against all drugs, every GLP-1 drug looked over-reported (ROR 2.5 to 5.5). Against diabetes drugs, every one is **under** 1 (0.36 to 0.81). The original signal was the disease and its treatment, not the GLP-1 drug. This is the cleanest example of confounding by indication in the project.
+* **Pancreatitis shrinks a lot.** Semaglutide drops from 9.1 to 1.8, dulaglutide from 9.4 to 1.9, and tirzepatide from 4.4 to 0.88 (no longer a signal). Liraglutide stays highest at 3.9. Diabetes and obesity themselves raise pancreatitis risk.
+* **Gut motility and NAION hold.** Impaired gastric emptying stays very high (semaglutide 76, dulaglutide 41), and so does optic ischaemic neuropathy for semaglutide (105). These do not look like diabetes artefacts.
+* **Suicidal ideation and thyroid cancer go up.** Semaglutide suicidal ideation rises from 2.1 to 4.5. But DPP-4 and SGLT2 users are older people with type 2 diabetes, while semaglutide and tirzepatide are also used for weight loss in younger people. So for these two drugs the comparator is not well matched, and this rise should not be over-read.
+
+## 4.9 Time to signal (Figure 8)
+
+Rebuilding the table quarter by quarter asks "when would routine monitoring have noticed?".
+
+* **Impaired gastric emptying with semaglutide was a stable signal from 2018 Q3, with just 4 reports.** It stayed on every quarter after that. Litigation began in 2023. So publicity made the signal much **bigger** (ROR around 11 in 2022, over 40 by late 2024), but it did not **create** it. This is the most useful nuance in the project.
+* **NAION with semaglutide flickered.** It first crossed the threshold in 2021 Q1 with 3 reports, switched off and on through 2023, and only became stable in 2024 Q1 with 9 reports, just before the first published study. Then reports jumped from 13 to 100 within two quarters.
+* **Semaglutide and tirzepatide signals appear before approval** (2016 and 2018). Those are reports from clinical trials, which companies must send to FDA. Nausea showing up during trials is expected.
+* **Exenatide and liraglutide show 2015 for most events** only because the data window starts then; those signals were already known.
+
+Limitations: the rule (3 reports, lower CI above 1) is lenient on purpose, so "first flagged" often means "first hint". Quarter of receipt is not the quarter the event happened.
+
+## 4.10 Bayesian check
+
+The IC025 rule and the ROR rule agree on all 85 targeted pairs (67 signals, 18 not). With counts this large, shrinkage changes little. It would matter for rarer events or the first year of a new drug.
+
+## 4.11 What I would not say
 
 * "Semaglutide causes blindness." FAERS cannot show causation.
 * "Tirzepatide is safer than semaglutide." Different launch dates, different reporters, different products.

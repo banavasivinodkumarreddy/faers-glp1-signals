@@ -27,7 +27,16 @@ Reporting jumps after media coverage, safety alerts or lawsuits. Yes: impaired g
 The disease the drug treats causes events of its own. In my untargeted screen, liraglutide and dulaglutide showed signals for raised HbA1c and diabetic ketoacidosis. That is diabetes, not the drug.
 
 **Q. How would you improve this?**
-(1) Use a restricted comparator such as other diabetes drugs. (2) Add Bayesian shrinkage (EBGM or IC). (3) Deduplicate cases using the quarterly files. (4) Limit to primary suspect drugs. (5) Group terms with MedDRA SMQs. (6) Check signals in a second database such as EudraVigilance or VigiBase, then in real-world data with an active comparator design.
+(1) Deduplicate cases using the quarterly ASCII files. (2) Limit to primary suspect drugs. (3) Group terms with MedDRA SMQs. (4) Fit EBGM across the whole database. (5) Use an obesity-matched comparator for semaglutide and tirzepatide. (6) Check signals in a second database such as EudraVigilance or VigiBase, then in real-world data with an active comparator design.
+
+**Q. Why did you add a diabetes-drug comparator?**
+To separate the drug from the disease. Against all drugs, hypoglycaemia looked over-reported for every GLP-1 drug. Against DPP-4 and SGLT2 inhibitors it dropped below 1. Pancreatitis shrank from about 9 to under 2 for semaglutide. Gastric emptying and NAION stayed high, which makes them more interesting.
+
+**Q. What is the information component?**
+The WHO's Bayesian disproportionality measure. It compares observed with expected reports on a log2 scale and adds 0.5 to both, which shrinks estimates from small counts toward zero. Signal if the lower 95% bound, IC025, is above 0.
+
+**Q. What is new in your project compared with published FAERS GLP-1 papers?**
+The time-to-signal analysis. I rebuilt the table quarter by quarter to see when each signal would first have been flagged and when it became stable. The semaglutide gastric emptying signal was already stable in 2018 with four reports, five years before the lawsuits. Publicity made it bigger, but did not create it. The NAION signal flickered on and off from 2021 and only became stable in early 2024.
 
 **Q. Your Evans rule flagged dozens of pairs. Isn't that a multiple-testing problem?**
 Yes. Disproportionality is a screening tool, so it tolerates false positives on purpose, and every signal still needs clinical review. I did not correct p-values, and I say so in the README.
