@@ -2,7 +2,7 @@
 
 **Draft research letter. Not peer reviewed.** Every number below is produced by the pipeline in this repository (`snakemake -c1`) and can be traced to a file in `results/tables/`. Reported following READUS-PV ([checklist](READUS-PV_checklist.md)).
 
-**Author:** Vinod Kumar Reddy Banavasi, MS Biotechnology program, University of South Florida, Tampa, FL, USA.
+**Author:** Vinod Kumar Reddy Banavasi (ORCID [0009-0007-0899-8927](https://orcid.org/0009-0007-0899-8927)), MS Biotechnology program, University of South Florida, Tampa, FL, USA.
 
 ---
 

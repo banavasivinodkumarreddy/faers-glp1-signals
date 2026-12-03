@@ -169,4 +169,4 @@ Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/) (open
 
 ## Author
 
-VINOD KUMAR REDDY BANAVASI, MS Biotechnology, University of South Florida.
+VINOD KUMAR REDDY BANAVASI, MS Biotechnology, University of South Florida. ORCID [0009-0007-0899-8927](https://orcid.org/0009-0007-0899-8927)
