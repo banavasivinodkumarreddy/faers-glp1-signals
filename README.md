@@ -61,7 +61,7 @@ snakemake -c1          # runs the pipeline (uses the cached API responses)
 streamlit run app/streamlit_app.py   # optional interactive explorer
 ```
 
-The raw API responses are cached in `data/raw/cache/`, so the pipeline reproduces the exact numbers without network access. To pull fresh data, delete that folder and change the dates in `config/config.yaml`. openFDA allows about 1,000 requests a day without a key; a full fresh run needs about 500. Set `OPENFDA_API_KEY` to go faster.
+The raw API responses are cached in `data/raw/cache/`, so the pipeline reproduces the exact numbers without network access. To pull fresh data, delete that folder and change the dates in `config/config.yaml`. openFDA allows about 1,000 requests a day without a key; a full fresh run needs about 400. Set `OPENFDA_API_KEY` to go faster.
 
 ## Project layout
 
