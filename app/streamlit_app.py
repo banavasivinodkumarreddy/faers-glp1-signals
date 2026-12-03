@@ -33,7 +33,8 @@ def load():
 targeted, screen, comparator, tts, curves = load()
 drugs = sorted(targeted["drug"].unique())
 
-tab6, tab1, tab4, tab5, tab2, tab3 = st.tabs(["Signal validation", "Targeted events",
+tab6, tab7, tab1, tab4, tab5, tab2, tab3 = st.tabs(["Signal validation", "Confirmatory tests",
+                                             "Targeted events",
                                              "Diabetes-drug comparator", "Time to signal",
                                              "Untargeted screen", "How to read this"])
 
@@ -50,6 +51,14 @@ with tab6:
     icon = {"supports": "✅", "mixed": "🟡", "against": "❌"}
     for _, r in sc[(sc.drug == d6) & (sc.event == e6)].iterrows():
         st.markdown(f"{icon[r.verdict]} **{r.criterion}** ({r.bradford_hill}): {r.evidence}")
+
+with tab7:
+    st.markdown("Four tests written into **paper/protocol.md** before they were run: negative "
+                "controls, interrupted time series at fixed external dates, a deduplicated "
+                "suspect-only recount and replication in Canada Vigilance. See docs/07_confirmatory.md.")
+    st.dataframe(pd.read_csv(TABLES / "confirmatory_summary.csv"), use_container_width=True)
+    st.image(str(TABLES.parent / "figures" / "fig14_negative_controls_replication.png"))
+    st.image(str(TABLES.parent / "figures" / "fig15_interrupted_time_series.png"))
 
 with tab1:
     c1, c2 = st.columns(2)

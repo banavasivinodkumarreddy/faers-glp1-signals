@@ -11,8 +11,8 @@ READUS-PV is the reporting guideline for disproportionality analyses (Fusaroli M
 | 2c | Why ICSR data and disproportionality suit the question | Introduction, paragraph 2 |
 | 3 | Objectives naming events, drugs and reference group | Introduction, last paragraph |
 | 4a | Study design: disproportionality analysis of ICSRs | Methods, Design |
-| 4b | Primary and sensitivity analyses, case-by-case review | Methods, Design |
-| 5a | Database, custodian, coverage, coding dictionaries | Methods, Data source |
+| 4b | Primary and sensitivity analyses, case-by-case review | Methods, Design; Methods, Confirmatory analyses (protocol in `paper/protocol.md`) |
+| 5a | Database, custodian, coverage, coding dictionaries | Methods, Data source; Canada Vigilance in Methods, Confirmatory analyses (iv) |
 | 5b | Extraction date, pre-processing, exclusions | Methods, Data source; `data/processed/fetch_metadata.json` |
 | 6a | Study population and restrictions | Methods, Data source |
 | 6b | Key variables | Methods, Variables |
@@ -20,12 +20,12 @@ READUS-PV is the reporting guideline for disproportionality analyses (Fusaroli M
 | 6d | Other data sources and how they link | Methods, External data (Wikipedia, PubMed, Medicare Part D), linked by month or year |
 | 7a | Descriptive statistics and tests | Methods, Statistics |
 | 7b | Disproportionality measures, thresholds and why | Methods, Statistics (ROR, PRR, IC025) |
-| 7c | Sensitivity analyses and confounding control | Methods, Statistics (clinician-only, diabetes-drug comparator, within-class) |
+| 7c | Sensitivity analyses and confounding control | Methods, Statistics (clinician-only, diabetes-drug comparator, within-class); negative controls, ITS, deduplicated suspect-only numerator |
 | 7d | Case-by-case methods, causality algorithm | Methods, Case review (no formal causality algorithm; Bradford Hill scorecard) |
 | 7e | Methods for other data sources | Methods, Attention and exposure |
 | 8a | Number of reports at each stage, exclusions | Results, paragraph 1; Table 1 |
 | 8b | Demographic and clinical characteristics | Results, Table 2 |
-| 9 | All disproportionality results with CIs, plus sensitivity | Results; `results/tables/` |
+| 9 | All disproportionality results with CIs, plus sensitivity | Results; Table 3; `results/tables/` |
 | 10 | Case-by-case findings | Results, Table 2 |
 | 11 | Discussion against objectives and literature; expected vs emerging | Discussion |
 | 12a | Generalisability | Discussion, Limitations |
@@ -35,4 +35,4 @@ READUS-PV is the reporting guideline for disproportionality analyses (Fusaroli M
 | 14a | Funding | Declarations |
 | 14b | Conflicts of interest | Declarations |
 | 14c | Ethics approval | Declarations (public, de-identified data) |
-| 14d | Data, code (with versions) and protocol availability | Declarations; GitHub repository |
+| 14d | Data, code (with versions) and protocol availability | Declarations; GitHub repository; protocol `paper/protocol.md` (commit 3c3e6c5) with deviations log |

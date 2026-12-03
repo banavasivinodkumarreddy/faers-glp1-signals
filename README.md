@@ -12,7 +12,8 @@ This is a reproducible pharmacovigilance project built only on **public data** (
 * **case-level review** of 7,375 individual reports (deduplication, drug role, indication, confounding co-medication, Weibull time to onset),
 * **measured attention** from Wikipedia pageviews and PubMed publication counts (lead-lag and Granger tests),
 * a **real exposure denominator** from Medicare Part D claims, and
-* a **Bradford Hill evidence scorecard** per signal.
+* a **Bradford Hill evidence scorecard** per signal, and
+* **pre-specified confirmatory tests** written into a [protocol](paper/protocol.md) and committed *before* they were run: negative-control events, interrupted time series at fixed external dates, a deduplicated suspect-only recount, and **replication in a second national database** (Health Canada's Canada Vigilance).
 
 A draft research letter written to the READUS-PV reporting guideline is in [`paper/manuscript.md`](paper/manuscript.md).
 
@@ -30,6 +31,18 @@ A draft research letter written to the READUS-PV reporting guideline is in [`pap
 | Semaglutide + NAION (optic nerve stroke) | Weak signal, ROR 3.8 | ROR 93 (surge 2024 Q3) | **Amplified 24-fold**. Still strong among clinicians and specific to semaglutide within the class; the strongest case for formal study |
 | Tirzepatide + NAION | No signal (ROR 0.7) | ROR 6.7 | **Emerged with attention**; not specific within class |
 | Semaglutide + suicidal ideation | No signal (ROR 0.6) | ROR 2.1 | **Emerged with attention**; a quarter of cases co-report psychiatric or suicidality-warning drugs |
+
+**Confirmatory tests (pre-specified):**
+
+| Test | Result |
+|---|---|
+| 8 negative-control events (ligament sprain, herpes zoster, road accidents...) | 0 of 16 drug-event combinations flagged or surged, so the method is not finding surges everywhere |
+| Reporting jump at the fixed external date | Yes for semaglutide + gastric emptying (2023 Q3 lawsuits, rate ratio 5.8) and + NAION (2024 Q3 first study, 13.5). No for suicidal ideation: its rise started in 2022 Q4, before the EMA review |
+| Deduplicated, suspect-only recount | Every headline signal holds (semaglutide + NAION ROR 93 to 85) |
+| Replication in Canada Vigilance (1.2 million reports) | Semaglutide + gastric emptying (ROR 73), + NAION (136, 20 cases) and + suicidal ideation (3.4) replicate. Tirzepatide + NAION has no Canadian case |
+
+![Negative controls and replication](results/figures/fig14_negative_controls_replication.png)
+![Interrupted time series](results/figures/fig15_interrupted_time_series.png)
 
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
@@ -83,7 +96,12 @@ The same pairs are re-run three ways:
 | **Cumulative quarter-by-quarter tables** | When would routine monitoring first have flagged it, and did publicity create or only amplify it? |
 | **Other GLP-1 drugs as comparator** | Is the signal specific to one drug or shared by the class? |
 | **Case review + Weibull time to onset** | Are the cases good quality, is the drug the suspect, are there other explanations, when do events start? |
-| **Wikipedia, PubMed, Medicare Part D** | Did attention come first? Did reporting rise faster than use? | New to this? Start with the [explainer](docs/README.md), which teaches the biology and the statistics step by step.
+| **Wikipedia, PubMed, Medicare Part D** | Did attention come first? Did reporting rise faster than use? |
+| **Negative-control events** | Does the method also "find" signals and surges for events no one links to these drugs? |
+| **Interrupted time series at fixed dates** | Did reporting change exactly when the lawsuit, study or regulator news came out? |
+| **Canada Vigilance replication** | Does the signal show up in a different country's database? |
+
+New to this? Start with the [explainer](docs/README.md), which teaches the biology and the statistics step by step.
 
 ## Run it yourself
 
@@ -93,14 +111,14 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 18 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag
+pytest -q              # 22 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
 streamlit run app/streamlit_app.py   # interactive explorer (also deployable on Streamlit Community Cloud)
 ```
 
-The raw API responses are cached in `data/raw/cache/`, so the pipeline reproduces the exact numbers without network access. To pull fresh data, delete that folder and change the dates in `config/config.yaml`. openFDA allows about 1,000 requests a day without a key; a full fresh run needs about 400. Set `OPENFDA_API_KEY` to go faster.
+The raw API responses are cached in `data/raw/cache/`, so the pipeline reproduces the exact numbers without network access. To pull fresh data, delete that folder and change the dates in `config/config.yaml`. openFDA allows about 1,000 requests a day without a key; a full fresh run needs about 430. Set `OPENFDA_API_KEY` to go faster. The Canada Vigilance extract (about 360 MB) is downloaded once into `data/raw/canada/`, which is not committed; only the counts are.
 
 ## Project layout
 
@@ -111,12 +129,13 @@ src/openfda.py              small cached openFDA client
 src/disproportionality.py   PRR / ROR / CI / chi-square / IC / signal rules
 src/validation.py           dedup, change point, Weibull time to onset, within-class ROR
 src/timeseries.py           cross-correlation and Granger tests
+src/confirmatory.py         interrupted time series (quasi-Poisson) and binary segmentation
 workflow/scripts/           one script per pipeline step
 tests/                      unit tests for the statistics
 data/processed/             downloaded counts (CSV) and fetch metadata
 results/tables/             signal tables (targeted, screen, summary)
-results/figures/            thirteen figures
-paper/                      draft manuscript and READUS-PV checklist
+results/figures/            fifteen figures
+paper/                      protocol, draft manuscript, READUS-PV checklist, co-author outreach
 app/streamlit_app.py        interactive explorer
 docs/                       plain-language explainer, results, interview Q&A
 ```
@@ -128,8 +147,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Under-reporting and stimulated reporting.** Most events are never reported; media, warnings and lawsuits inflate others. The GLP-1 drugs have had enormous media attention.
 * **Weber effect.** Newer drugs (tirzepatide, 2022) are early in their reporting curve; older ones (exenatide, 2005) are late. Cross-drug comparison is not a safety ranking.
 * **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well.
-* **Drug role is ignored.** A report counts if the drug is mentioned at all, whether as suspect or concomitant. openFDA's search cannot tie role to a specific drug entry.
-* **Duplicates.** Some cases may appear more than once from different sources. No extra deduplication was done.
+* **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. For the five headline pairs, a deduplicated, suspect-only recount changes no conclusion; for all other pairs this was not done.
 * **Single Preferred Terms.** Related terms (for example "Ileus" and "Ileus paralytic") are analysed separately, not grouped into MedDRA SMQs.
 * **Multiple testing.** Many pairs were tested with no correction. Expect some false signals.
 * **IC, not EBGM.** The FDA's EBGM needs a model fitted to the whole database, so the WHO's information component is used instead.
@@ -137,15 +155,17 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Pre-approval reports.** Semaglutide and tirzepatide have reports from clinical trials before approval, so some signals appear before launch.
 * **Attention and exposure proxies.** Wikipedia and PubMed only approximate attention; monthly series are short and Granger tests are exploratory. Medicare Part D under-represents younger and weight-loss users.
 * **Time to onset** is available for 25 to 45% of cases, uses partial dates, and same-day onsets may be data artefacts (a sensitivity analysis drops them).
+* **Replication is partly independent.** Manufacturers forward serious Canadian cases to the FDA, so some Canadian reports are also in FAERS. Tirzepatide counts in Canada are small.
+* **Protocol timing.** The confirmatory protocol was committed before those analyses ran, but after the exploratory results were public. It is a time-stamped analysis plan, not a prospective registration.
 * **Untargeted screen is partial.** Only each drug's 100 most reported events were screened, to fit the free API quota.
 
 ## Next steps
 
-Case-level deduplication from the quarterly ASCII files, primary-suspect-only analysis, MedDRA SMQ grouping, an obesity-matched comparator for semaglutide and tirzepatide, and EBGM.
+Register the protocol on OSF and find a faculty co-author ([steps](paper/coauthor_outreach.md)), deduplication of all pairs from the quarterly ASCII files, MedDRA SMQ grouping, an obesity-matched comparator for semaglutide and tirzepatide, and EBGM.
 
 ## Data and licence
 
-Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/) (openFDA notes its data are not validated and should not be used for medical decisions); Wikimedia pageviews API; NCBI PubMed E-utilities; CMS Medicare Part D Spending by Drug. For FAERS, aggregate counts plus a compact de-identified extract (no narratives) of the reports behind five headline signals are stored. Code: MIT licence.
+Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/) (openFDA notes its data are not validated and should not be used for medical decisions); Wikimedia pageviews API; NCBI PubMed E-utilities; CMS Medicare Part D Spending by Drug; Health Canada, Canada Vigilance Adverse Reaction Online Database (Open Government Licence, Canada). For FAERS, aggregate counts plus a compact de-identified extract (no narratives) of the reports behind five headline signals are stored. Code: MIT licence.
 
 ## Author
 
