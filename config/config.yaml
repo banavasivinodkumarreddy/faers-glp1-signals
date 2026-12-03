@@ -72,3 +72,40 @@ screen_top_n: 100
 min_cases: 3          # a >= 3 reports
 prr_threshold: 2.0    # Evans et al. 2001
 chi2_threshold: 4.0
+
+# Signal validation: individual reports are downloaded for these pairs.
+case_pairs:
+  - {drug: SEMAGLUTIDE, event: OPTIC ISCHAEMIC NEUROPATHY}
+  - {drug: TIRZEPATIDE, event: OPTIC ISCHAEMIC NEUROPATHY}
+  - {drug: SEMAGLUTIDE, event: IMPAIRED GASTRIC EMPTYING}
+  - {drug: TIRZEPATIDE, event: IMPAIRED GASTRIC EMPTYING}
+  - {drug: SEMAGLUTIDE, event: SUICIDAL IDEATION}
+
+# Outside data for the attention / exposure analysis.
+attention:
+  wikipedia_articles:
+    - Semaglutide
+    - Tirzepatide
+    - Gastroparesis
+    - Non-arteritic_anterior_ischemic_optic_neuropathy
+    - Suicidal_ideation
+  # Map each case pair's event to the attention series used for it.
+  event_to_article:
+    IMPAIRED GASTRIC EMPTYING: Gastroparesis
+    OPTIC ISCHAEMIC NEUROPATHY: Non-arteritic_anterior_ischemic_optic_neuropathy
+    SUICIDAL IDEATION: Suicidal_ideation
+  event_to_pubmed:
+    IMPAIRED GASTRIC EMPTYING: glp1_gastric
+    OPTIC ISCHAEMIC NEUROPATHY: glp1_naion
+    SUICIDAL IDEATION: glp1_suicidality
+  pubmed_queries:
+    glp1_gastric: '(semaglutide OR tirzepatide OR liraglutide OR dulaglutide OR exenatide OR "GLP-1 receptor agonist*") AND (gastroparesis OR "gastric emptying")'
+    glp1_naion: '(semaglutide OR tirzepatide OR liraglutide OR dulaglutide OR exenatide OR "GLP-1 receptor agonist*") AND ("optic neuropathy" OR NAION)'
+    glp1_suicidality: '(semaglutide OR tirzepatide OR liraglutide OR dulaglutide OR exenatide OR "GLP-1 receptor agonist*") AND (suicid*)'
+  cms_partd_dataset: 7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b
+  cms_generic_names:
+    SEMAGLUTIDE: [Semaglutide]
+    TIRZEPATIDE: [Tirzepatide]
+    LIRAGLUTIDE: [Liraglutide]
+    DULAGLUTIDE: [Dulaglutide]
+    EXENATIDE: [Exenatide, Exenatide Microspheres]

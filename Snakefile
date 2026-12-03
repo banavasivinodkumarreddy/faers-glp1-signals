@@ -8,6 +8,7 @@ rule all:
         "results/tables/signals_summary.csv",
         "results/figures/fig1_forest_targeted.png",
         "results/tables/time_to_signal.csv",
+        "results/tables/case_review.csv",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -27,6 +28,22 @@ rule fetch_extra:
         timeseries="data/processed/quarterly_pair_counts.csv",
     script:
         "workflow/scripts/fetch_extra.py"
+
+rule fetch_cases:
+    """Individual reports behind the headline signals (compact extract only)."""
+    output:
+        cases="data/processed/case_extract.csv",
+    script:
+        "workflow/scripts/fetch_cases.py"
+
+rule fetch_attention:
+    """Wikipedia pageviews, PubMed counts and Medicare Part D claims."""
+    output:
+        wikipedia="data/processed/wikipedia_pageviews_monthly.csv",
+        pubmed="data/processed/pubmed_records_monthly.csv",
+        cms="data/processed/medicare_partd_claims.csv",
+    script:
+        "workflow/scripts/fetch_attention.py"
 
 rule score_signals:
     """Compute PRR, ROR, 95% CIs and signal flags."""
@@ -52,6 +69,21 @@ rule score_extra:
         curves="results/tables/cumulative_ror_by_quarter.csv",
     script:
         "workflow/scripts/score_extra.py"
+
+rule score_validation:
+    """Case review, time to onset, within-class ROR and change points."""
+    input:
+        cases=rules.fetch_cases.output.cases,
+        targeted=rules.score_signals.output.targeted,
+        timeseries=rules.fetch_extra.output.timeseries,
+        curves=rules.score_extra.output.curves,
+    output:
+        review="results/tables/case_review.csv",
+        tto="results/tables/time_to_onset_days.csv",
+        intraclass="results/tables/intraclass_signals.csv",
+        changepoints="results/tables/change_points.csv",
+    script:
+        "workflow/scripts/score_validation.py"
 
 rule make_figures:
     """Draw the eight figures used in the README."""
