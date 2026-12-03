@@ -22,6 +22,15 @@ A pair is flagged as a SIGNAL OF DISPROPORTIONATE REPORTING when:
     Evans rule (PRR):  a >= 3, PRR >= 2, chi-square (Yates) >= 4
     ROR rule:          a >= 3, lower 95% CI of ROR > 1
 A signal is a reason to look closer, never proof that the drug causes the event.
+
+Bayesian information component (IC), as used by the WHO Uppsala Monitoring
+Centre, with the closed-form approximation of Noren et al. (2013):
+    expected = (a+b)(a+c) / N
+    IC       = log2( (a + 0.5) / (expected + 0.5) )
+    IC025    = IC - 3.3 (a+0.5)^-0.5 - 2 (a+0.5)^-1.5      (lower credibility bound)
+The +0.5 terms pull estimates from small counts toward 0 (no association).
+That "shrinkage" is the point: a pair with 3 reports cannot look as strong
+as one with 3,000. Signal if IC025 > 0.
 """
 from __future__ import annotations
 
@@ -76,6 +85,15 @@ def disproportionality(a, b, c, d, haldane: bool = True) -> dict:
     )
 
 
+def information_component(a, n_drug, n_event, N) -> dict:
+    """Shrunk observed-to-expected ratio on the log2 scale, with IC025."""
+    a = np.asarray(a, dtype=float)
+    expected = np.asarray(n_drug, float) * np.asarray(n_event, float) / np.asarray(N, float)
+    ic = np.log2((a + 0.5) / (expected + 0.5))
+    ic025 = ic - 3.3 * (a + 0.5) ** -0.5 - 2 * (a + 0.5) ** -1.5
+    return dict(expected=expected, IC=ic, IC025=ic025)
+
+
 def score_table(df: pd.DataFrame, min_cases=3, prr_threshold=2.0,
                 chi2_threshold=4.0) -> pd.DataFrame:
     """Add statistics and signal flags to a table with a, n_drug, n_event, N."""
@@ -84,7 +102,27 @@ def score_table(df: pd.DataFrame, min_cases=3, prr_threshold=2.0,
     out["b"], out["c"], out["d"] = b.astype(int), c.astype(int), d.astype(int)
     for k, v in disproportionality(a, b, c, d).items():
         out[k] = v
+    for k, v in information_component(out["a"], out["n_drug"], out["n_event"], out["N"]).items():
+        out[k] = v
+    out["signal_ic"] = out["IC025"] > 0
     out["signal_evans"] = ((out["a"] >= min_cases) & (out["PRR"] >= prr_threshold)
                            & (out["chi2_yates"] >= chi2_threshold))
     out["signal_ror"] = (out["a"] >= min_cases) & (out["ROR_lo"] > 1)
     return out
+
+
+def first_signal_quarter(ts: pd.DataFrame, min_cases=3) -> pd.DataFrame:
+    """Time to signal: first quarter the CUMULATIVE ROR rule is met.
+
+    `ts` has columns quarter, a, n_drug, n_event, N holding per-quarter counts
+    for one drug/event pair. Counts are summed from the start of the window, so
+    each row is the 2x2 table a safety reviewer would have seen at that time.
+    """
+    c = ts.sort_values("quarter").copy()
+    for k in ("a", "n_drug", "n_event", "N"):
+        c[k] = c[k].cumsum()
+    a, b, cc, d = two_by_two(c["a"], c["n_drug"], c["n_event"], c["N"])
+    r = disproportionality(a, b, cc, d)
+    c["ROR"], c["ROR_lo"] = r["ROR"], r["ROR_lo"]
+    c["signal"] = (c["a"] >= min_cases) & (c["ROR_lo"] > 1)
+    return c
