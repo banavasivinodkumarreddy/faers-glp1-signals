@@ -24,13 +24,17 @@ st.warning(
 def load():
     t = pd.read_csv(TABLES / "targeted_signals.csv")
     s = pd.read_csv(TABLES / "screen_signals.csv")
-    return t, s
+    c = pd.read_csv(TABLES / "comparator_signals.csv")
+    tts = pd.read_csv(TABLES / "time_to_signal.csv")
+    curves = pd.read_csv(TABLES / "cumulative_ror_by_quarter.csv")
+    return t, s, c, tts, curves
 
 
-targeted, screen = load()
+targeted, screen, comparator, tts, curves = load()
 drugs = sorted(targeted["drug"].unique())
 
-tab1, tab2, tab3 = st.tabs(["Targeted events", "Untargeted screen", "How to read this"])
+tab1, tab4, tab5, tab2, tab3 = st.tabs(["Targeted events", "Diabetes-drug comparator",
+                                       "Time to signal", "Untargeted screen", "How to read this"])
 
 with tab1:
     c1, c2 = st.columns(2)
@@ -42,14 +46,37 @@ with tab1:
     e = d[d.event == event].set_index("drug")
     st.subheader(f"{event.capitalize()}")
     st.dataframe(
-        e[["a", "n_drug", "PRR", "PRR_lo", "PRR_hi", "ROR", "ROR_lo", "ROR_hi",
-           "signal_evans", "signal_ror"]]
+        e[["a", "n_drug", "PRR", "PRR_lo", "PRR_hi", "ROR", "ROR_lo", "ROR_hi", "IC025",
+           "signal_evans", "signal_ror", "signal_ic"]]
         .rename(columns={"a": "reports with drug and event", "n_drug": "reports with drug"})
         .style.format(precision=2),
         use_container_width=True,
     )
     st.caption("Bars show the reporting odds ratio. 1 means 'reported as often as for other drugs'.")
     st.bar_chart(e["ROR"])
+
+with tab4:
+    st.markdown("Same drug reports, but compared only with reports for **DPP-4 and SGLT2 "
+                "inhibitors** (other diabetes drugs). If a signal disappears here, the "
+                "disease being treated is a likely explanation.")
+    ev = st.selectbox("Event", comparator["event"].unique(), key="comp_event")
+    st.dataframe(comparator[comparator.event == ev].set_index("drug")[
+        ["a", "ROR_all_drugs", "ROR_lo_all_drugs", "ROR_vs_diabetes_drugs",
+         "ROR_lo_vs_diabetes_drugs", "ROR_hi_vs_diabetes_drugs", "signal_vs_diabetes_drugs"]]
+        .style.format(precision=2), use_container_width=True)
+
+with tab5:
+    st.markdown("Rebuilding the 2x2 table quarter by quarter shows when routine monitoring "
+                "would **first** have flagged each pair (cumulative ROR lower CI above 1, "
+                "at least 3 reports). Data start in 2015.")
+    c1, c2 = st.columns(2)
+    d5 = c1.selectbox("Drug", drugs, key="tts_drug")
+    e5 = c2.selectbox("Event", curves["event"].unique(), key="tts_event")
+    cur = curves[(curves.drug == d5) & (curves.event == e5)].set_index("quarter")
+    st.line_chart(cur[["ROR_lo"]].rename(columns={"ROR_lo": "cumulative ROR, lower 95% CI"}))
+    row = tts[(tts.drug == d5) & (tts.event == e5)].iloc[0]
+    st.write(f"First flagged: **{row.first_signal_quarter if isinstance(row.first_signal_quarter, str) else 'never'}**")
+    st.dataframe(tts[tts.drug == d5].set_index("event"), use_container_width=True)
 
 with tab2:
     drug = st.selectbox("Drug", drugs, key="screen_drug")
