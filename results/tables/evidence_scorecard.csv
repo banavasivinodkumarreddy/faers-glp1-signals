@@ -4,7 +4,7 @@ SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Health-professional reports,Consistency,s
 SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Diabetes-drug comparator,Consistency,supports,ROR 104.8 (lower CI 64.8) vs DPP-4 and SGLT2
 SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Within GLP-1 class,Specificity,supports,ROR 13.5 vs other GLP-1 drugs (clinicians only 8.3)
 SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Present before the reporting surge,Temporality,supports,Surge from 2024Q3; ROR just before it 3.8 (lower CI 2.2); stable signal since 2024Q1
-SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Attention-driven reporting,Temporality,against,Wikipedia attention predicts reports (Granger p=0.000); peak correlation at lag 1 months
+SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Attention-driven reporting,Temporality,against,Wikipedia attention predicts reports (Granger p<0.001); peak correlation at lag 1 months
 SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Case quality,Coherence,supports,829 cases after removing 43 duplicates; 99% drug as suspect; 51% from clinicians
 SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Alternative drug explanations,Coherence,supports,1% of cases also list a drug known to cause or mimic the event
 SEMAGLUTIDE,OPTIC ISCHAEMIC NEUROPATHY,Time to onset,Temporality,mixed,"median 256 days (n=294); Weibull shape 0.83 (0.74 to 0.95); without same-day onsets 1.13 (1.04 to 1.23), late (hazard rises)"
@@ -24,7 +24,7 @@ SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Health-professional reports,Consistency,su
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Diabetes-drug comparator,Consistency,supports,ROR 76.2 (lower CI 62.9) vs DPP-4 and SGLT2
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Within GLP-1 class,Specificity,supports,ROR 2.9 vs other GLP-1 drugs (clinicians only 2.1)
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Present before the reporting surge,Temporality,supports,Surge from 2024Q3; ROR just before it 24.0 (lower CI 21.5); stable signal since 2018Q3
-SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention predicts reports (Granger p=0.913); peak correlation at lag -4 months
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention does not predict reports (Granger p=0.913); peak correlation at lag -4 months
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Case quality,Coherence,mixed,3837 cases after removing 39 duplicates; 99% drug as suspect; 8% from clinicians
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Alternative drug explanations,Coherence,supports,8% of cases also list a drug known to cause or mimic the event
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Time to onset,Temporality,supports,"median 88 days (n=1712); Weibull shape 0.51 (0.50 to 0.53); without same-day onsets 0.79 (0.76 to 0.83), early (hazard falls)"
@@ -34,7 +34,7 @@ TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Health-professional reports,Consistency,su
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Diabetes-drug comparator,Consistency,supports,ROR 20.3 (lower CI 16.7) vs DPP-4 and SGLT2
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Within GLP-1 class,Specificity,against,ROR 0.4 vs other GLP-1 drugs (clinicians only 1.0)
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Present before the reporting surge,Temporality,supports,Surge from 2024Q3; ROR just before it 15.4 (lower CI 13.5); stable signal since 2022Q3
-TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention predicts reports (Granger p=0.536); peak correlation at lag -5 months
+TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention does not predict reports (Granger p=0.536); peak correlation at lag -5 months
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Case quality,Coherence,mixed,1676 cases after removing 19 duplicates; 97% drug as suspect; 5% from clinicians
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Alternative drug explanations,Coherence,supports,7% of cases also list a drug known to cause or mimic the event
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Time to onset,Temporality,supports,"median 77 days (n=424); Weibull shape 0.66 (0.61 to 0.73); without same-day onsets 0.87 (0.79 to 0.97), early (hazard falls)"
@@ -44,7 +44,7 @@ SEMAGLUTIDE,SUICIDAL IDEATION,Health-professional reports,Consistency,supports,R
 SEMAGLUTIDE,SUICIDAL IDEATION,Diabetes-drug comparator,Consistency,supports,ROR 4.5 (lower CI 3.9) vs DPP-4 and SGLT2
 SEMAGLUTIDE,SUICIDAL IDEATION,Within GLP-1 class,Specificity,supports,ROR 3.3 vs other GLP-1 drugs (clinicians only 2.4)
 SEMAGLUTIDE,SUICIDAL IDEATION,Present before the reporting surge,Temporality,against,Surge from 2022Q4; ROR just before it 0.6 (lower CI 0.5); stable signal since 2023Q3
-SEMAGLUTIDE,SUICIDAL IDEATION,Attention-driven reporting,Temporality,mixed,Wikipedia attention predicts reports (Granger p=0.388); peak correlation at lag 3 months
+SEMAGLUTIDE,SUICIDAL IDEATION,Attention-driven reporting,Temporality,mixed,Wikipedia attention does not predict reports (Granger p=0.388); peak correlation at lag 3 months
 SEMAGLUTIDE,SUICIDAL IDEATION,Case quality,Coherence,supports,736 cases after removing 44 duplicates; 92% drug as suspect; 48% from clinicians
 SEMAGLUTIDE,SUICIDAL IDEATION,Alternative drug explanations,Coherence,against,25% of cases also list a drug known to cause or mimic the event
 SEMAGLUTIDE,SUICIDAL IDEATION,Time to onset,Temporality,supports,"median 23 days (n=225); Weibull shape 0.54 (0.50 to 0.59); without same-day onsets 0.72 (0.65 to 0.81), early (hazard falls)"

@@ -6,11 +6,32 @@ Which side effects are reported **more often than expected** for five GLP-1 rece
 
 This is a reproducible pharmacovigilance project built only on **public data** (openFDA). It computes the standard disproportionality measures (**PRR**, **ROR** with 95% confidence intervals, and the Bayesian **information component** used by the WHO), checks them against known side effects, and stress-tests them three ways: who reported, which comparator, and **when the signal first appeared**.
 
-**What is different from the many published FAERS GLP-1 studies:** a time-to-signal analysis that rebuilds the 2x2 table quarter by quarter. It separates signals that publicity *created* from signals that publicity only *amplified*.
+**What is different from the many published FAERS GLP-1 studies:** it goes past detection to **signal validation**, and asks a research question nobody has quantified: *did public attention create these signals, or only amplify them?* It combines
+
+* **time-resolved disproportionality** (quarter-by-quarter tables plus automatic change-point detection of reporting surges),
+* **case-level review** of 7,375 individual reports (deduplication, drug role, indication, confounding co-medication, Weibull time to onset),
+* **measured attention** from Wikipedia pageviews and PubMed publication counts (lead-lag and Granger tests),
+* a **real exposure denominator** from Medicare Part D claims, and
+* a **Bradford Hill evidence scorecard** per signal.
+
+A draft research letter written to the READUS-PV reporting guideline is in [`paper/manuscript.md`](paper/manuscript.md).
+
+![Evidence scorecard](results/figures/fig13_evidence_scorecard.png)
 
 > **Not medical advice.** A disproportionality signal means an event is reported more often than expected. It is not a risk estimate and does not show that a drug causes anything.
 
 ![Forest plot of reporting odds ratios](results/figures/fig1_forest_targeted.png)
+
+## Headline result
+
+| Signal | Before the reporting surge | After | Verdict |
+|---|---|---|---|
+| Semaglutide + impaired gastric emptying | Stable signal since **2018**, ROR 24 | ROR 93 (surge 2024 Q3) | **Amplified** by attention, not created. Holds against other diabetes drugs and within class; early onset; mechanism expected |
+| Semaglutide + NAION (optic nerve stroke) | Weak signal, ROR 3.8 | ROR 93 (surge 2024 Q3) | **Amplified 24-fold**. Still strong among clinicians and specific to semaglutide within the class; the strongest case for formal study |
+| Tirzepatide + NAION | No signal (ROR 0.7) | ROR 6.7 | **Emerged with attention**; not specific within class |
+| Semaglutide + suicidal ideation | No signal (ROR 0.6) | ROR 2.1 | **Emerged with attention**; a quarter of cases co-report psychiatric or suicidality-warning drugs |
+
+With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
 
@@ -30,6 +51,8 @@ Full walk-through: [docs/04_results_walkthrough.md](docs/04_results_walkthrough.
 | ![Heatmap](results/figures/fig2_heatmap_ror.png) | ![Reports per quarter](results/figures/fig3_reports_per_quarter.png) |
 | ![Event trends](results/figures/fig6_event_trends.png) | ![Sensitivity](results/figures/fig4_hcp_sensitivity.png) |
 | ![Comparator](results/figures/fig7_comparator.png) | ![Time to signal](results/figures/fig8_time_to_signal.png) |
+| ![Time to onset](results/figures/fig9_time_to_onset.png) | ![Within class](results/figures/fig10_within_class.png) |
+| ![Attention vs reports](results/figures/fig11_attention_vs_reports.png) | ![Exposure adjusted](results/figures/fig12_exposure_adjusted.png) |
 
 ## How it works
 
@@ -57,7 +80,10 @@ The same pairs are re-run three ways:
 |---|---|
 | **Health-professional reports only** | Is the signal driven by consumer or lawyer reports (stimulated reporting)? |
 | **DPP-4 and SGLT2 inhibitors as comparator** | Is it the GLP-1 drug, or diabetes itself (confounding by indication)? |
-| **Cumulative quarter-by-quarter tables** | When would routine monitoring first have flagged it, and did publicity create or only amplify it? | New to this? Start with the [explainer](docs/README.md), which teaches the biology and the statistics step by step.
+| **Cumulative quarter-by-quarter tables** | When would routine monitoring first have flagged it, and did publicity create or only amplify it? |
+| **Other GLP-1 drugs as comparator** | Is the signal specific to one drug or shared by the class? |
+| **Case review + Weibull time to onset** | Are the cases good quality, is the drug the suspect, are there other explanations, when do events start? |
+| **Wikipedia, PubMed, Medicare Part D** | Did attention come first? Did reporting rise faster than use? | New to this? Start with the [explainer](docs/README.md), which teaches the biology and the statistics step by step.
 
 ## Run it yourself
 
@@ -67,7 +93,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 9 tests: hand-worked 2x2 example, IC shrinkage, time to signal
+pytest -q              # 18 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -82,12 +108,15 @@ The raw API responses are cached in `data/raw/cache/`, so the pipeline reproduce
 config/config.yaml          drugs, events, date window, signal thresholds
 Snakefile                   the pipeline (fetch → score → figures)
 src/openfda.py              small cached openFDA client
-src/disproportionality.py   PRR / ROR / CI / chi-square / signal rules
+src/disproportionality.py   PRR / ROR / CI / chi-square / IC / signal rules
+src/validation.py           dedup, change point, Weibull time to onset, within-class ROR
+src/timeseries.py           cross-correlation and Granger tests
 workflow/scripts/           one script per pipeline step
 tests/                      unit tests for the statistics
 data/processed/             downloaded counts (CSV) and fetch metadata
 results/tables/             signal tables (targeted, screen, summary)
-results/figures/            the eight figures
+results/figures/            thirteen figures
+paper/                      draft manuscript and READUS-PV checklist
 app/streamlit_app.py        interactive explorer
 docs/                       plain-language explainer, results, interview Q&A
 ```
@@ -106,6 +135,8 @@ docs/                       plain-language explainer, results, interview Q&A
 * **IC, not EBGM.** The FDA's EBGM needs a model fitted to the whole database, so the WHO's information component is used instead.
 * **Time to signal uses date received**, not the date the event happened, and a lenient rule. "First flagged" means "first hint".
 * **Pre-approval reports.** Semaglutide and tirzepatide have reports from clinical trials before approval, so some signals appear before launch.
+* **Attention and exposure proxies.** Wikipedia and PubMed only approximate attention; monthly series are short and Granger tests are exploratory. Medicare Part D under-represents younger and weight-loss users.
+* **Time to onset** is available for 25 to 45% of cases, uses partial dates, and same-day onsets may be data artefacts (a sensitivity analysis drops them).
 * **Untargeted screen is partial.** Only each drug's 100 most reported events were screened, to fit the free API quota.
 
 ## Next steps
@@ -114,7 +145,7 @@ Case-level deduplication from the quarterly ASCII files, primary-suspect-only an
 
 ## Data and licence
 
-Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/). openFDA notes that its data are not validated and should not be used for medical decisions. Only aggregate counts are stored here; no individual reports. Code: MIT licence.
+Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/) (openFDA notes its data are not validated and should not be used for medical decisions); Wikimedia pageviews API; NCBI PubMed E-utilities; CMS Medicare Part D Spending by Drug. For FAERS, aggregate counts plus a compact de-identified extract (no narratives) of the reports behind five headline signals are stored. Code: MIT licence.
 
 ## Author
 

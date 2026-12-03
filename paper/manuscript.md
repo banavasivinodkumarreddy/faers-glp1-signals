@@ -1,0 +1,113 @@
+# Did public attention create or amplify safety signals for GLP-1 receptor agonists? A time-resolved disproportionality analysis of FAERS with case-level validation, attention and exposure data
+
+**Draft research letter. Not peer reviewed.** Every number below is produced by the pipeline in this repository (`snakemake -c1`) and can be traced to a file in `results/tables/`. Reported following READUS-PV ([checklist](READUS-PV_checklist.md)).
+
+**Author:** Vinod Kumar Reddy Banavasi, MS Biotechnology program, University of South Florida, Tampa, FL, USA.
+
+---
+
+## Abstract
+
+**Background.** GLP-1 receptor agonists (GLP-1 RAs) have drawn intense public, legal and scientific attention since 2023, and spontaneous reporting systems are known to respond to attention ("stimulated reporting"). Whether the resulting disproportionality signals reflect pre-existing pharmacovigilance evidence or attention alone has not been quantified.
+
+**Methods.** Disproportionality analysis of the US FDA Adverse Event Reporting System (FAERS; openFDA, reports received 1 January 2015 to 30 June 2026; 15,710,824 reports) for semaglutide, liraglutide, tirzepatide, dulaglutide and exenatide and 17 pre-specified MedDRA Preferred Terms. We estimated the reporting odds ratio (ROR), proportional reporting ratio and information component (IC025), with three sensitivity analyses (clinician reports only; DPP-4 and SGLT2 inhibitors as comparator; other GLP-1 RAs as comparator). For five headline pairs we rebuilt the 2x2 table cumulatively by quarter, located reporting surges with a binomial change-point test, reviewed 7,375 individual case reports, fitted Weibull time-to-onset models, linked monthly Wikipedia pageviews and PubMed records (lead-lag and Granger tests) and Medicare Part D claims (exposure-adjusted reporting rates), and summarised evidence in a Bradford Hill-style scorecard.
+
+**Results.** Impaired gastric emptying with semaglutide was a stable signal from 2018 Q3, six years before a reporting surge in 2024 Q3. The surge multiplied the ROR about fourfold (24.0 before, 93.2 after), and reports per million Medicare claims rose 8.6-fold from 2022 to 2024 while semaglutide's overall reporting rate fell. Optic ischaemic neuropathy (NAION) with semaglutide was weakly disproportionate before its surge (ROR 3.8, lower 95% confidence limit 2.2), was strongly amplified afterwards (ROR 92.7; inflation factor 24), remained disproportionate among clinician reports (ROR 105.6) and against other GLP-1 RAs (ROR 13.5, 95% CI 11.6 to 15.7), and Wikipedia attention predicted NAION reports (Granger p < 0.001). For tirzepatide with NAION and semaglutide with suicidal ideation, no signal existed before the surge. Against diabetes-drug comparators, hypoglycaemia reversed (ROR 0.4 to 0.8 for all GLP-1 RAs).
+
+**Conclusions.** Time-resolved disproportionality separates signals that attention amplified (semaglutide and gastric emptying; semaglutide and NAION) from signals that emerged only with attention (tirzepatide and NAION; semaglutide and suicidal ideation). This is hypothesis-generating; it does not measure risk or establish causation.
+
+---
+
+## Introduction
+
+GLP-1 RAs lower glucose and body weight by activating the GLP-1 receptor in pancreas, stomach and brain. Gastrointestinal effects, gallbladder disease and pancreatitis are labelled. Since 2023, impaired gastric emptying (litigation in the United States), NAION (observational studies from 2024 [6]) and suicidal ideation (regulatory reviews from 2023) have received sustained attention.
+
+Spontaneous reporting systems detect rare or unexpected reactions early, but reporting rises with media attention, litigation and regulatory communication, and declines with time since launch (the Weber effect [8, 9]). Most published FAERS analyses of GLP-1 RAs report a single, whole-period disproportionality estimate, which cannot distinguish a signal that existed before attention from one created by it. Disproportionality analysis of individual case safety reports (ICSRs) is suited to this question because FAERS is updated continuously, covers all marketed products and records the date each report is received.
+
+**Objective.** For five GLP-1 RAs and 17 events, and with all other FAERS drugs, DPP-4 and SGLT2 inhibitors, and other GLP-1 RAs as reference groups, to estimate disproportionality and to test, for five headline drug-event pairs, whether each signal predated its reporting surge, whether measured public and scientific attention preceded reporting, and whether case-level and exposure data supported the signal.
+
+## Methods
+
+**Design.** Disproportionality analysis of ICSRs (case/non-case design), with sensitivity analyses, cumulative time-to-signal analysis, change-point analysis, case-by-case review, and linkage to external attention and exposure data.
+
+**Data source.** FAERS via the openFDA drug adverse event API (custodian: US FDA; data refreshed 28 October 2026; extracted 3 December 2026). Reports received 1 January 2015 to 30 June 2026. openFDA is designed to present the latest version of each case. Drugs were identified by the FAERS active substance field (`activesubstancename`), which covered all five GLP-1 RAs; salts were searched explicitly for comparators. Events were coded as MedDRA Preferred Terms. Only aggregate counts were used for disproportionality; a compact de-identified extract was kept for case review.
+
+**Variables.** Exposure: any mention of the drug in a report (count analyses); suspect or interacting role was verified case by case. Reporter type: physician, pharmacist or other health professional versus others. Indication: free text grouped as diabetes, weight management or unknown.
+
+**Statistics.** ROR with 95% CI (log scale), PRR with Yates chi-square, and IC with the closed-form IC025 [4]. Signal: at least 3 reports and lower 95% CI of the ROR above 1; Evans criteria [2] and IC025 > 0 also reported. Haldane correction for zero cells. Sensitivity analyses: (i) clinician reports only; (ii) comparator restricted to reports mentioning a DPP-4 or SGLT2 inhibitor and no GLP-1 RA (204,324 reports); (iii) within-class comparator (other four GLP-1 RAs).
+
+*Time to signal.* Quarterly counts were accumulated from 2015 and the ROR rule applied each quarter; we report the first quarter the rule was met and the first quarter from which it was met continuously ("stable").
+
+*Change points.* For each headline pair, the quarter maximising the binomial likelihood ratio for a change in the share of the drug's reports mentioning the event. The *inflation factor* is the final cumulative ROR divided by the cumulative ROR in the quarter before the change.
+
+*Case review.* All reports for five pairs were downloaded (7,375). Duplicates were removed by manufacturer case number and by a fingerprint of age, sex, country, reactions and drugs (applied only when age and sex were known). We tabulated drug role, reporter, seriousness, outcome, age, sex, indication, and co-reported drugs that can cause or mimic each event (phosphodiesterase-5 inhibitors and amiodarone for NAION; opioids and pramlintide for gastric emptying; antidepressants, antipsychotics, mood stabilisers and drugs with suicidality warnings for suicidal ideation). No formal causality algorithm was applied.
+
+*Time to onset.* Days from first recorded dose to the event date stated in the report narrative, when both were known to at least month precision (missing day set to the 15th). A Weibull distribution was fitted (location 0) and the shape parameter's 95% CI estimated from 500 bootstrap samples [5]. Because same-day onsets may reflect data entry, the fit was repeated without them.
+
+*Attention and exposure.* Monthly English Wikipedia pageviews (user agents) for the condition's article and monthly PubMed records (entry date) matching GLP-1 RA terms and the condition were linked to monthly FAERS counts (2019 to mid 2026). On differenced log(1+x) series we computed cross-correlations (lags -6 to +6 months) and Granger F-tests with 3 lags in both directions (20 tests; Bonferroni threshold 0.0025). Annual Medicare Part D claims (CMS Part D Spending by Drug, 2020 to 2024) provided exposure-adjusted reporting rates.
+
+*Synthesis.* Ten lines of evidence per pair were mapped to Bradford Hill viewpoints [7] with pre-specified, published rules (`workflow/scripts/score_synthesis.py`).
+
+Software: Python 3, pandas, NumPy, SciPy, Snakemake 9; 18 unit tests; continuous integration re-runs every analysis on each commit.
+
+## Results
+
+Of 15,710,824 reports, the study drugs were mentioned 417,648 times (tirzepatide 160,954; semaglutide 100,910; dulaglutide 88,293; liraglutide 34,718; exenatide 32,773; a report naming two GLP-1 RAs counts once for each). Positive controls (nausea, vomiting, constipation) were disproportionate for all drugs under every comparator. Against DPP-4 and SGLT2 inhibitors, hypoglycaemia reversed (ROR 0.36 to 0.81) and pancreatitis attenuated (semaglutide 9.1 to 1.8), consistent with confounding by indication.
+
+**Table 1. Headline pairs: disproportionality, time to signal and reporting surge**
+
+| Pair | ROR, all (95% CI) | ROR, clinicians | ROR vs DPP-4/SGLT2 | ROR vs other GLP-1 RAs | Stable signal since | Surge quarter | ROR before surge | Inflation factor |
+|---|---|---|---|---|---|---|---|---|
+| Semaglutide, impaired gastric emptying | 93.2 (89.5 to 97.0) | 31.5 | 76.2 | 2.9 (2.8 to 3.1) | 2018 Q3 | 2024 Q3 | 24.0 | 3.9 |
+| Tirzepatide, impaired gastric emptying | 18.6 (17.7 to 19.6) | 20.6 | 20.3 | 0.41 (0.39 to 0.44) | 2022 Q3 | 2024 Q3 | 15.4 | 1.2 |
+| Semaglutide, NAION | 92.7 (85.3 to 100.9) | 105.6 | 104.8 | 13.5 (11.6 to 15.7) | 2024 Q1 | 2024 Q3 | 3.8 | 24.3 |
+| Tirzepatide, NAION | 6.7 (5.7 to 7.9) | 23.6 | 11.4 | 0.26 (0.22 to 0.31) | 2025 Q1 | 2025 Q1 | 0.7 (no signal) | 9.0 |
+| Semaglutide, suicidal ideation | 2.1 (2.0 to 2.3) | 3.7 | 4.5 | 3.3 (3.0 to 3.6) | 2023 Q3 | 2022 Q4 | 0.6 (no signal) | 3.4 |
+
+*Change points.* Gastric emptying with semaglutide was disproportionate in every quarter from 2018 Q3 (4 reports), long before the 2024 Q3 surge. NAION with semaglutide first met the rule in 2021 Q1 with 3 reports, was intermittently disproportionate, and became stable in 2024 Q1 (9 reports), before the surge. Tirzepatide with NAION and semaglutide with suicidal ideation showed no signal before their surges.
+
+**Table 2. Case review after deduplication**
+
+| Pair | Cases (duplicates removed) | Drug suspect | Clinician reporter | Weight-management use* | Hospitalised | Disabling | Not recovered* | Co-reported alternative cause | Median time to onset (n) | Weibull shape, without same-day onsets (95% CI) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Semaglutide, gastric emptying | 3,837 (39) | 99% | 8% | 38% | 60% | 1% | 69% | 8% | 88 d (1,712) | 0.79 (0.76 to 0.83) |
+| Tirzepatide, gastric emptying | 1,676 (19) | 97% | 5% | 46% | 50% | 2% | 47% | 7% | 77 d (424) | 0.87 (0.79 to 0.97) |
+| Semaglutide, NAION | 829 (43) | 99% | 51% | 43% | 11% | 19% | 92% | 1% | 256 d (294) | 1.13 (1.04 to 1.23) |
+| Tirzepatide, NAION | 146 (6) | 99% | 38% | 52% | 9% | 21% | 76% | 0% | 166 d (38) | 0.65 (0.52 to 1.32) |
+| Semaglutide, suicidal ideation | 736 (44) | 92% | 48% | 61% | 14% | 6% | 23% | 25% | 23 d (225) | 0.72 (0.65 to 0.81) |
+
+*Among reports where the field was known.
+
+*Attention.* Wikipedia attention to NAION predicted semaglutide NAION reports (Granger p < 0.001; reverse direction p = 0.016), and semaglutide NAION reports predicted later PubMed publications (p = 0.0003). No attention measure predicted gastric emptying or suicidal ideation reports after Bonferroni correction. The English Wikipedia article on NAION itself was created in mid 2024.
+
+*Exposure.* Semaglutide's overall reporting rate fell from 311 to 161 reports per 100,000 Medicare Part D claims between 2020 and 2024, whereas gastric emptying reports rose from 6.6 to 56.5 per million claims (2022 to 2024) and NAION reports from 0.1 to 7.9 per million claims (2023 to 2024).
+
+*Synthesis.* Of ten evidence lines, semaglutide-gastric emptying had 8 supporting and none against; semaglutide-NAION 7 supporting and 1 against (attention-driven reporting); tirzepatide-gastric emptying 7 and 1 (not drug-specific within class); tirzepatide-NAION and semaglutide-suicidal ideation 5 supporting and 3 against each.
+
+## Discussion
+
+Time-resolved analysis changes the interpretation of the two largest GLP-1 RA signals. The gastric emptying signal for semaglutide existed for six years before the 2024 surge, persisted against diabetes drugs and within class, clustered early after initiation and is mechanistically expected; publicity inflated its magnitude about fourfold, but did not create it. The semaglutide NAION signal was weak but present before the surge, then rose 24-fold in step with measured public attention. Its persistence among clinician reports, its specificity to semaglutide within the class, the absence of co-reported alternative causes, and a rising rather than early hazard (shape above 1 once same-day onsets were removed) make it the pair most deserving of pharmacoepidemiological follow-up, which is consistent with the regulatory attention it has since received. In contrast, signals for tirzepatide with NAION and semaglutide with suicidal ideation appeared only alongside attention; for suicidal ideation a quarter of cases also listed a psychiatric medicine or another drug with a suicidality warning and three in five were for weight management, a population with a high background prevalence of depression.
+
+Two methodological points generalise. First, a whole-period ROR conflates evidence accumulated before and after attention; reporting the pre-surge ROR and the inflation factor makes this explicit. Second, attention can be measured rather than assumed, using public data (Wikipedia, PubMed) and linked to an exposure denominator (Medicare Part D) to show that event-specific reporting rose while overall reporting per prescription fell.
+
+**Limitations.** FAERS cannot measure incidence or establish causation. Under-reporting, duplicates not caught by our rules, and missing data (time to onset available for 25 to 45% of cases) limit precision. Counts used any drug role; case review showed the drug was suspect in at least 92% of cases. MedDRA terms were analysed individually rather than grouped (SMQs). DPP-4 and SGLT2 users are older and diabetic, so this comparator fits weight-management use of semaglutide and tirzepatide less well. Wikipedia and PubMed are proxies for attention; monthly series are short and zero-inflated for NAION before 2024, so Granger results are exploratory. Medicare Part D under-represents younger and weight-management users. Same-day onsets and partial dates affect time-to-onset estimates. Multiple comparisons were not adjusted except for the lead-lag tests. Plausibility grades are expert judgement.
+
+**Further study.** Active-comparator new-user cohort studies (for example semaglutide versus SGLT2 inhibitors) in claims or electronic health record data, with ophthalmology-confirmed NAION; replication in VigiBase and EudraVigilance; and prospective use of change-point monitoring as an early warning for stimulated reporting.
+
+## Declarations
+
+**Funding:** none. **Conflicts of interest:** none. **Ethics:** public, de-identified data; no ethics approval required. **Data and code:** all code, data extracts, cached API responses, figures and tables at https://github.com/banavasivinodkumarreddy/faers-glp1-signals (MIT licence). No protocol was pre-registered; analyses added after initial results are labelled as such in the commit history.
+
+## References
+
+1. Fusaroli M, Salvo F, Begaud B, et al. The reporting of a disproportionality analysis for drug safety signal detection using individual case safety reports in pharmacovigilance (READUS-PV): development and statement. *Drug Saf.* 2024;47(6):575-584. doi:10.1007/s40264-024-01421-9
+2. Evans SJW, Waller PC, Davis S. Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports. *Pharmacoepidemiol Drug Saf.* 2001;10(6):483-486.
+3. Rothman KJ, Lanes S, Sacks ST. The reporting odds ratio and its advantages over the proportional reporting ratio. *Pharmacoepidemiol Drug Saf.* 2004;13(8):519-523.
+4. Norén GN, Hopstadius J, Bate A. Shrinkage observed-to-expected ratios for robust and transparent large-scale pattern discovery. *Stat Methods Med Res.* 2013;22(1):57-69.
+5. Cornelius VR, Sauzet O, Evans SJW. A signal detection method to detect adverse drug reactions using a parametric time-to-event model in simulated cohort data. *Drug Saf.* 2012;35(7):599-610.
+6. Hathaway JT, Shah MP, Hathaway DB, et al. Risk of nonarteritic anterior ischemic optic neuropathy in patients prescribed semaglutide. *JAMA Ophthalmol.* 2024;142(8):732-739.
+7. Hill AB. The environment and disease: association or causation? *Proc R Soc Med.* 1965;58(5):295-300.
+8. Weber JCP. Epidemiology of adverse reactions to nonsteroidal antiinflammatory drugs. *Adv Inflamm Res.* 1984;6:1-7.
+9. Hoffman KB, Dimbil M, Erdman CB, Tatonetti NP, Overstreet BM. The Weber effect and the United States Food and Drug Administration's Adverse Event Reporting System (FAERS): analysis of sixty-two drugs approved from 2006 to 2010. *Drug Saf.* 2014;37(4):283-294.
+
+> Before submission: verify every reference against PubMed, re-check the latest regulatory positions on NAION, gastrointestinal events and suicidality, and ask a faculty member experienced in pharmacoepidemiology to review and, if they contribute, co-author.

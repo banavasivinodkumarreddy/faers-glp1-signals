@@ -38,6 +38,21 @@ The WHO's Bayesian disproportionality measure. It compares observed with expecte
 **Q. What is new in your project compared with published FAERS GLP-1 papers?**
 The time-to-signal analysis. I rebuilt the table quarter by quarter to see when each signal would first have been flagged and when it became stable. The semaglutide gastric emptying signal was already stable in 2018 with four reports, five years before the lawsuits. Publicity made it bigger, but did not create it. The NAION signal flickered on and off from 2021 and only became stable in early 2024.
 
+**Q. What is your main research finding?**
+Time-resolved analysis separates signals that public attention amplified from ones it created. Semaglutide and gastric emptying was a stable signal from 2018, years before the 2024 surge, so attention inflated it about fourfold but did not create it. Tirzepatide and NAION, and semaglutide and suicidal ideation, only appeared with the surge.
+
+**Q. How did you measure attention?**
+Monthly Wikipedia pageviews and PubMed publication counts, linked to monthly FAERS counts. I differenced the log series to remove trends, then used cross-correlation and Granger tests in both directions, with a Bonferroni correction.
+
+**Q. How did you get a denominator for FAERS?**
+Medicare Part D claims per drug per year. Semaglutide's overall reports per claim fell while gastric-emptying reports per claim rose 8.6-fold. Caveat: Medicare is mostly over 65 and excludes weight-loss-only prescriptions.
+
+**Q. What is a Weibull shape parameter telling you?**
+How the hazard changes after starting a drug. Below 1, events cluster early; above 1, risk builds over time. Semaglutide NAION flipped from below 1 to above 1 once same-day onsets (possible data artefacts) were removed, which is why I always run that sensitivity check.
+
+**Q. What is signal validation?**
+The step after detection: checking case quality, drug role, duplicates, alternative explanations, time to onset, consistency across comparators and plausibility, before deciding whether a signal needs formal study. My scorecard maps each check to a Bradford Hill viewpoint.
+
 **Q. Your Evans rule flagged dozens of pairs. Isn't that a multiple-testing problem?**
 Yes. Disproportionality is a screening tool, so it tolerates false positives on purpose, and every signal still needs clinical review. I did not correct p-values, and I say so in the README.
 

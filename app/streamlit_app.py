@@ -33,8 +33,23 @@ def load():
 targeted, screen, comparator, tts, curves = load()
 drugs = sorted(targeted["drug"].unique())
 
-tab1, tab4, tab5, tab2, tab3 = st.tabs(["Targeted events", "Diabetes-drug comparator",
-                                       "Time to signal", "Untargeted screen", "How to read this"])
+tab6, tab1, tab4, tab5, tab2, tab3 = st.tabs(["Signal validation", "Targeted events",
+                                             "Diabetes-drug comparator", "Time to signal",
+                                             "Untargeted screen", "How to read this"])
+
+with tab6:
+    st.markdown("Five headline signals checked ten ways. **Did public attention create the "
+                "signal, or only amplify it?** Full method in docs/06_signal_validation.md.")
+    sc = pd.read_csv(TABLES / "evidence_scorecard.csv")
+    cp = pd.read_csv(TABLES / "change_points.csv")
+    st.dataframe(cp[["drug", "event", "change_quarter", "cumulative_ROR_before_change",
+                     "signal_before_change", "cumulative_ROR_end", "inflation_factor"]]
+                 .style.format(precision=2), use_container_width=True)
+    pair = st.selectbox("Signal", (sc.drug + " + " + sc.event).unique())
+    d6, e6 = pair.split(" + ", 1)
+    icon = {"supports": "✅", "mixed": "🟡", "against": "❌"}
+    for _, r in sc[(sc.drug == d6) & (sc.event == e6)].iterrows():
+        st.markdown(f"{icon[r.verdict]} **{r.criterion}** ({r.bradford_hill}): {r.evidence}")
 
 with tab1:
     c1, c2 = st.columns(2)

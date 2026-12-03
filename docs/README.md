@@ -7,3 +7,5 @@ Read in order. Each part takes about ten minutes.
 3. [The statistics, step by step](03_statistics.md)
 4. [Reading the results](04_results_walkthrough.md)
 5. [Interview questions](05_interview_qa.md)
+6. [From signal detection to signal validation](06_signal_validation.md)
+7. [Draft research manuscript](../paper/manuscript.md)

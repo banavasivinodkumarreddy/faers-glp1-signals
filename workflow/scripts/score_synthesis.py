@@ -54,7 +54,8 @@ for pair in cfg["case_pairs"]:
          f"{s.stable_signal_quarter if isinstance(s.stable_signal_quarter, str) else 'never'}"))
     add("Attention-driven reporting", "Temporality",
         X if (len(wl) and wl.granger_attention_to_reports_p.iloc[0] < 0.05) else M,
-        (f"Wikipedia attention predicts reports (Granger p={wl.granger_attention_to_reports_p.iloc[0]:.3f}); "
+        (f"Wikipedia attention {'predicts' if wl.granger_attention_to_reports_p.iloc[0] < 0.05 else 'does not predict'} reports "
+         f"(Granger p{'<0.001' if wl.granger_attention_to_reports_p.iloc[0] < 0.001 else '=' + format(wl.granger_attention_to_reports_p.iloc[0], '.3f')}); "
          f"peak correlation at lag {int(wl.peak_lag_months.iloc[0])} months") if len(wl) else "no data")
     add("Case quality", "Coherence",
         S if v.pct_suspect >= 90 and v.pct_hcp >= 30 else M if v.pct_suspect >= 90 else X,
