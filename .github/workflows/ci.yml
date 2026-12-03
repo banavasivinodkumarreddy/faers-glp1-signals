@@ -1,5 +1,5 @@
-# Runs on every push: unit tests, then the full Snakemake pipeline from the
-# cached openFDA responses (no network calls), then checks nothing changed.
+# Runs on every push: unit tests, then every analysis step of the Snakemake
+# pipeline from the committed data (no downloads), then checks nothing changed.
 name: tests-and-pipeline
 
 on:
@@ -24,8 +24,11 @@ jobs:
       - name: Unit tests
         run: pytest -q
 
-      - name: Re-run the whole pipeline from cache
-        run: snakemake -c1 --forceall
+      - name: Re-run every analysis step from the committed data (no downloads)
+        run: >
+          snakemake -c1 --rerun-triggers mtime --forcerun
+          score_signals score_extra score_validation score_attention
+          score_synthesis make_figures make_figures_validation
 
       - name: Results must match what is committed
         run: git diff --exit-code -- results/tables

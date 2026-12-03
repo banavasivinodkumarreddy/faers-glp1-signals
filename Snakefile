@@ -9,6 +9,9 @@ rule all:
         "results/figures/fig1_forest_targeted.png",
         "results/tables/time_to_signal.csv",
         "results/tables/case_review.csv",
+        "results/tables/lead_lag.csv",
+        "results/tables/evidence_scorecard.csv",
+        "results/figures/fig13_evidence_scorecard.png",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -84,6 +87,56 @@ rule score_validation:
         changepoints="results/tables/change_points.csv",
     script:
         "workflow/scripts/score_validation.py"
+
+rule score_attention:
+    """Lead-lag between attention and reports; exposure-adjusted reporting."""
+    input:
+        wikipedia=rules.fetch_attention.output.wikipedia,
+        pubmed=rules.fetch_attention.output.pubmed,
+        cms=rules.fetch_attention.output.cms,
+        quarterly=rules.fetch_counts.output.quarterly,
+        timeseries=rules.fetch_extra.output.timeseries,
+    output:
+        monthly="results/tables/attention_monthly.csv",
+        leadlag="results/tables/lead_lag.csv",
+        exposure="results/tables/exposure_rates.csv",
+    script:
+        "workflow/scripts/score_attention.py"
+
+rule score_synthesis:
+    """Bradford Hill style evidence scorecard for each headline signal."""
+    input:
+        targeted=rules.score_signals.output.targeted,
+        comparator=rules.score_extra.output.comparator,
+        tts=rules.score_extra.output.tts,
+        intraclass=rules.score_validation.output.intraclass,
+        review=rules.score_validation.output.review,
+        changepoints=rules.score_validation.output.changepoints,
+        leadlag=rules.score_attention.output.leadlag,
+    output:
+        scorecard="results/tables/evidence_scorecard.csv",
+        summary="results/tables/evidence_scorecard_summary.csv",
+    script:
+        "workflow/scripts/score_synthesis.py"
+
+rule make_figures_validation:
+    """Figures 9 to 13: validation, attention, exposure and the scorecard."""
+    input:
+        tto=rules.score_validation.output.tto,
+        review=rules.score_validation.output.review,
+        intraclass=rules.score_validation.output.intraclass,
+        changepoints=rules.score_validation.output.changepoints,
+        monthly=rules.score_attention.output.monthly,
+        exposure=rules.score_attention.output.exposure,
+        scorecard=rules.score_synthesis.output.scorecard,
+    output:
+        tto_fig="results/figures/fig9_time_to_onset.png",
+        intraclass_fig="results/figures/fig10_within_class.png",
+        attention_fig="results/figures/fig11_attention_vs_reports.png",
+        exposure_fig="results/figures/fig12_exposure_adjusted.png",
+        scorecard_fig="results/figures/fig13_evidence_scorecard.png",
+    script:
+        "workflow/scripts/make_figures_validation.py"
 
 rule make_figures:
     """Draw the eight figures used in the README."""
