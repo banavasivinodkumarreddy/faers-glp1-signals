@@ -143,7 +143,7 @@ docs/                       plain-language explainer, results, interview Q&A
 ## Limitations (please read)
 
 * **No causation.** FAERS reports are suspicions, not confirmed cases.
-* **No denominator.** We do not know how many people used each drug, so no rates or risks.
+* **Only a rough denominator.** FAERS itself has no count of users. Medicare Part D claims give a partial denominator (older adults only, not weight-loss users paying cash), so the per-claim rates are trends, not true risks.
 * **Under-reporting and stimulated reporting.** Most events are never reported; media, warnings and lawsuits inflate others. The GLP-1 drugs have had enormous media attention.
 * **Weber effect.** Newer drugs (tirzepatide, 2022) are early in their reporting curve; older ones (exenatide, 2005) are late. Cross-drug comparison is not a safety ranking.
 * **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well.
@@ -159,9 +159,18 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Protocol timing.** The confirmatory protocol was committed before those analyses ran, but after the exploratory results were public. It is a time-stamped analysis plan, not a prospective registration.
 * **Untargeted screen is partial.** Only each drug's 100 most reported events were screened, to fit the free API quota.
 
-## Next steps
+## Next steps (roadmap)
 
-Find a faculty co-author ([steps](paper/coauthor_outreach.md)), deduplication of all pairs from the quarterly ASCII files, MedDRA SMQ grouping, an obesity-matched comparator for semaglutide and tirzepatide, and EBGM.
+Planned improvements, roughly one per day. Each one is a separate commit so the history shows what changed and why.
+
+- [ ] Check every regulatory reference against the primary source on fda.gov or ema.europa.eu
+- [ ] Add a citation file so the repository can be cited and archived with a DOI
+- [ ] Pin the software environment and rebuild everything from scratch to confirm the results reproduce
+- [ ] Group related MedDRA terms (for example all optic nerve terms) and re-test the headline signals
+- [ ] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC
+- [ ] Compare against people on other weight-loss or diabetes drugs to test confounding by indication
+- [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs
+- [ ] Deploy the Streamlit app
 
 ## Data and licence
 
