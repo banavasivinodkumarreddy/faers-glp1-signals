@@ -163,7 +163,7 @@ docs/                       plain-language explainer, results, interview Q&A
 
 Planned improvements, roughly one per day. Each one is a separate commit so the history shows what changed and why.
 
-- [ ] Check every regulatory reference against the primary source on fda.gov or ema.europa.eu
+- [x] Check the FDA references against fda.gov (done Dec 11 2026: NAION warning confirmed, and the January 2026 FDA removal of the suicidality warning added). EMA links still to be re-checked
 - [ ] Add a citation file so the repository can be cited and archived with a DOI
 - [ ] Pin the software environment and rebuild everything from scratch to confirm the results reproduce
 - [ ] Group related MedDRA terms (for example all optic nerve terms) and re-test the headline signals
