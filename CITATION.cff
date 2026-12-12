@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+type: software
+title: "GLP-1 drug safety signals in FAERS: time-resolved disproportionality analysis with replication in Canada Vigilance"
+authors:
+  - family-names: "Banavasi"
+    given-names: "Vinod Kumar Reddy"
+    affiliation: "University of South Florida, Morsani College of Medicine"
+    orcid: "https://orcid.org/0009-0007-0899-8927"
+repository-code: "https://github.com/banavasivinodkumarreddy/faers-glp1-signals"
+url: "https://osf.io/6ecg4"
+license: MIT
+date-released: "2026-12-12"
+keywords:
+  - pharmacovigilance
+  - FAERS
+  - disproportionality analysis
+  - GLP-1 receptor agonists
+  - semaglutide
+  - tirzepatide
+  - notoriety bias
+  - Canada Vigilance

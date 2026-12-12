@@ -164,7 +164,7 @@ docs/                       plain-language explainer, results, interview Q&A
 Planned improvements, roughly one per day. Each one is a separate commit so the history shows what changed and why.
 
 - [x] Check the FDA references against fda.gov (done Dec 11 2026: NAION warning confirmed, and the January 2026 FDA removal of the suicidality warning added). EMA links still to be re-checked
-- [ ] Add a citation file so the repository can be cited and archived with a DOI
+- [x] Add a citation file (`CITATION.cff`, done Dec 12 2026). A Zenodo DOI can follow once the GitHub to Zenodo link is switched on
 - [ ] Pin the software environment and rebuild everything from scratch to confirm the results reproduce
 - [ ] Group related MedDRA terms (for example all optic nerve terms) and re-test the headline signals
 - [ ] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC
@@ -175,6 +175,10 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 ## Data and licence
 
 Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/) (openFDA notes its data are not validated and should not be used for medical decisions); Wikimedia pageviews API; NCBI PubMed E-utilities; CMS Medicare Part D Spending by Drug; Health Canada, Canada Vigilance Adverse Reaction Online Database (Open Government Licence, Canada). For FAERS, aggregate counts plus a compact de-identified extract (no narratives) of the reports behind five headline signals are stored. Code: MIT licence.
+
+## How to cite
+
+GitHub shows a **Cite this repository** button built from [`CITATION.cff`](CITATION.cff). The analysis plan is registered at [osf.io/6ecg4](https://osf.io/6ecg4).
 
 ## Author
 
