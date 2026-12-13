@@ -57,6 +57,17 @@ def test_deduplicate_by_case_number_and_fingerprint():
     assert set(out.safetyreportid) == {2, 4}  # newest kept; unknown-age case never merged
 
 
+
+def test_deduplicate_ties_are_deterministic():
+    """Same receive date and case number: the higher report id is kept,
+    whatever the input order (an unstable sort used to pick either)."""
+    base = dict(drug="X", event="E", sex="2", country="US", age_years=50,
+                all_reactions="E", all_substances="X", receivedate="20240101",
+                companynumb="C1")
+    rows = [dict(base, safetyreportid=i) for i in (5, 9, 7)]
+    for order in (rows, rows[::-1], [rows[1], rows[0], rows[2]]):
+        assert list(deduplicate(pd.DataFrame(order)).safetyreportid) == [9]
+
 def test_intraclass_ror_symmetry():
     t = pd.DataFrame(dict(stratum="all", event="E", drug=["A", "B"],
                           a=[20, 10], n_drug=[1000, 1000]))

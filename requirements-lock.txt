@@ -1,0 +1,11 @@
+# Exact versions used for the Dec 13 2026 clean rebuild (Python 3.13).
+# 23 tests passed and every analysis step re-ran from the committed data.
+# Install with:  python -m venv .venv && . .venv/bin/activate && pip install -r requirements-lock.txt
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+requests==2.34.2
+matplotlib==3.11.2
+PyYAML==6.0.4
+snakemake==9.27.2
+pytest==9.2.0

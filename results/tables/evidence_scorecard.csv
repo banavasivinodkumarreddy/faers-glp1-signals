@@ -27,7 +27,7 @@ SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Present before the reporting surge,Tempora
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Attention-driven reporting,Temporality,mixed,Wikipedia attention does not predict reports (Granger p=0.913); peak correlation at lag -4 months
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Case quality,Coherence,mixed,3837 cases after removing 39 duplicates; 99% drug as suspect; 8% from clinicians
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Alternative drug explanations,Coherence,supports,8% of cases also list a drug known to cause or mimic the event
-SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Time to onset,Temporality,supports,"median 88 days (n=1712); Weibull shape 0.51 (0.50 to 0.53); without same-day onsets 0.79 (0.76 to 0.83), early (hazard falls)"
+SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Time to onset,Temporality,supports,"median 89 days (n=1713); Weibull shape 0.51 (0.50 to 0.53); without same-day onsets 0.79 (0.75 to 0.82), early (hazard falls)"
 SEMAGLUTIDE,IMPAIRED GASTRIC EMPTYING,Biological plausibility (expert),Plausibility,supports,Slowing gastric emptying is part of how GLP-1 receptor agonists work (vagal and direct gastric effects).
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Strength,Strength,supports,ROR 18.6 (95% CI 17.7 to 19.6); IC025 3.88
 TIRZEPATIDE,IMPAIRED GASTRIC EMPTYING,Health-professional reports,Consistency,supports,ROR 20.6 (lower CI 16.7) from 93 clinician reports

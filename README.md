@@ -111,7 +111,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 22 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 23 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -165,7 +165,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 
 - [x] Check the FDA references against fda.gov (done Dec 11 2026: NAION warning confirmed, and the January 2026 FDA removal of the suicidality warning added). EMA links still to be re-checked
 - [x] Add a citation file (`CITATION.cff`, done Dec 12 2026). A Zenodo DOI can follow once the GitHub to Zenodo link is switched on
-- [ ] Pin the software environment and rebuild everything from scratch to confirm the results reproduce
+- [x] Pin the software environment and rebuild from scratch (done Dec 13 2026, `requirements-lock.txt`). The rebuild on newer pandas exposed an unstable sort in deduplication that kept a different copy of tied reports; it is now deterministic. One extra gastric emptying onset date was kept (median 89 days, n=1,713, was 88, n=1,712); no conclusion changed
 - [ ] Group related MedDRA terms (for example all optic nerve terms) and re-test the headline signals
 - [ ] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC
 - [ ] Compare against people on other weight-loss or diabetes drugs to test confounding by indication

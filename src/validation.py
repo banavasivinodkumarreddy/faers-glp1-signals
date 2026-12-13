@@ -27,9 +27,12 @@ def deduplicate(cases: pd.DataFrame) -> pd.DataFrame:
     2. Same fingerprint: age (whole years), sex, country, the full set of
        reactions and the full set of drugs. Only applied when age and sex are
        known, otherwise unrelated sparse reports would be merged.
-    The most recently received version is kept.
+    The most recently received version is kept. Ties on receive date are
+    broken by report id with a stable sort, so the same report is kept on
+    every pandas version (an unstable sort picked different ties).
     """
-    c = cases.sort_values("receivedate", ascending=False).copy()
+    tiebreak = ["receivedate", "safetyreportid"] if "safetyreportid" in cases else ["receivedate"]
+    c = cases.sort_values(tiebreak, ascending=False, kind="mergesort").copy()
     has_cn = c["companynumb"].notna() & (c["companynumb"].astype(str).str.len() > 0)
     c = pd.concat([c[has_cn].drop_duplicates(["drug", "event", "companynumb"]), c[~has_cn]])
     fp_ok = c["age_years"].notna() & c["sex"].notna()

@@ -56,7 +56,7 @@ Spontaneous reporting systems detect rare or unexpected reactions early, but rep
 
 *Synthesis.* Ten lines of evidence per pair were mapped to Bradford Hill viewpoints [7] with pre-specified, published rules (`workflow/scripts/score_synthesis.py`).
 
-Software: Python 3, pandas, NumPy, SciPy, Snakemake 9; 22 unit tests; continuous integration re-runs every analysis on each commit.
+Software: Python 3, pandas, NumPy, SciPy, Snakemake 9 (exact versions in requirements-lock.txt); 23 unit tests; continuous integration re-runs every analysis on each commit.
 
 ## Results
 
@@ -78,7 +78,7 @@ Of 15,710,824 reports, the study drugs were mentioned 417,648 times (tirzepatide
 
 | Pair | Cases (duplicates removed) | Drug suspect | Clinician reporter | Weight-management use* | Hospitalised | Disabling | Not recovered* | Co-reported alternative cause | Median time to onset (n) | Weibull shape, without same-day onsets (95% CI) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Semaglutide, gastric emptying | 3,837 (39) | 99% | 8% | 38% | 60% | 1% | 69% | 8% | 88 d (1,712) | 0.79 (0.76 to 0.83) |
+| Semaglutide, gastric emptying | 3,837 (39) | 99% | 8% | 38% | 60% | 1% | 69% | 8% | 89 d (1,713) | 0.79 (0.75 to 0.82) |
 | Tirzepatide, gastric emptying | 1,676 (19) | 97% | 5% | 46% | 50% | 2% | 47% | 7% | 77 d (424) | 0.87 (0.79 to 0.97) |
 | Semaglutide, NAION | 829 (43) | 99% | 51% | 43% | 11% | 19% | 92% | 1% | 256 d (294) | 1.13 (1.04 to 1.23) |
 | Tirzepatide, NAION | 146 (6) | 99% | 38% | 52% | 9% | 21% | 76% | 0% | 166 d (38) | 0.65 (0.52 to 1.32) |
