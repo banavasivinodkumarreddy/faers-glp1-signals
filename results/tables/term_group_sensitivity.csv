@@ -1,0 +1,41 @@
+group,headline,n_terms,stratum,drug,a_single,ROR_single,ROR_single_lo,ROR_single_hi,a,ROR,ROR_lo,ROR_hi,IC025,signal_single,signal_ror,same_conclusion
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,all,SEMAGLUTIDE,3876,93.18,89.52,96.99,4417,41.57,40.19,42.99,4.94,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,all,LIRAGLUTIDE,559,25.62,23.51,27.92,630,13.81,12.75,14.96,3.58,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,all,TIRZEPATIDE,1695,18.65,17.7,19.65,1985,9.89,9.44,10.36,3.09,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,all,DULAGLUTIDE,1843,38.16,36.28,40.15,2037,18.85,18.0,19.74,3.99,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,all,EXENATIDE,146,6.73,5.71,7.93,163,3.65,3.13,4.26,1.59,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,hcp,SEMAGLUTIDE,320,31.46,27.98,35.36,444,10.08,9.16,11.09,3.09,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,hcp,LIRAGLUTIDE,45,10.07,7.5,13.53,75,4.16,3.31,5.23,1.63,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,hcp,TIRZEPATIDE,93,20.55,16.7,25.29,150,8.15,6.93,9.58,2.69,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,hcp,DULAGLUTIDE,57,11.32,8.7,14.72,90,4.42,3.59,5.44,1.75,True,True,True
+"Gastrointestinal hypomotility (gastric emptying, ileus)",IMPAIRED GASTRIC EMPTYING,4,hcp,EXENATIDE,23,11.53,7.64,17.39,31,3.87,2.71,5.5,1.28,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,all,SEMAGLUTIDE,872,92.74,85.27,100.87,875,90.18,82.95,98.02,5.68,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,all,LIRAGLUTIDE,20,3.9,2.51,6.05,21,4.01,2.61,6.16,1.16,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,all,TIRZEPATIDE,152,6.72,5.7,7.92,152,6.57,5.57,7.74,2.34,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,all,DULAGLUTIDE,32,2.45,1.73,3.48,32,2.4,1.7,3.41,0.63,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,all,EXENATIDE,1,0.2,0.03,1.45,1,0.2,0.03,1.42,-5.65,False,False,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,hcp,SEMAGLUTIDE,434,105.63,94.3,118.32,436,103.59,92.54,115.97,5.89,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,hcp,LIRAGLUTIDE,11,4.71,2.6,8.54,11,4.63,2.56,8.38,0.97,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,hcp,TIRZEPATIDE,55,23.6,18.02,30.92,55,23.16,17.68,30.34,3.77,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,hcp,DULAGLUTIDE,9,3.4,1.77,6.55,9,3.34,1.73,6.43,0.43,True,True,True
+Ischaemic optic neuropathy (narrow),OPTIC ISCHAEMIC NEUROPATHY,2,hcp,EXENATIDE,0,0.48,0.03,7.67,0,0.47,0.03,7.53,-11.97,False,False,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,all,SEMAGLUTIDE,872,92.74,85.27,100.87,901,48.07,44.6,51.81,5.06,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,all,LIRAGLUTIDE,20,3.9,2.51,6.05,24,2.85,1.91,4.26,0.77,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,all,TIRZEPATIDE,152,6.72,5.7,7.92,165,4.36,3.73,5.09,1.8,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,all,DULAGLUTIDE,32,2.45,1.73,3.48,38,1.78,1.29,2.44,0.27,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,all,EXENATIDE,1,0.2,0.03,1.45,1,0.13,0.02,0.89,-6.28,False,False,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,hcp,SEMAGLUTIDE,434,105.63,94.3,118.32,451,49.16,44.39,54.43,5.12,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,hcp,LIRAGLUTIDE,11,4.71,2.6,8.54,12,2.74,1.56,4.84,0.38,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,hcp,TIRZEPATIDE,55,23.6,18.02,30.92,60,13.56,10.49,17.52,3.16,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,hcp,DULAGLUTIDE,9,3.4,1.77,6.55,12,2.42,1.37,4.27,0.21,True,True,True
+Optic neuropathy (broad),OPTIC ISCHAEMIC NEUROPATHY,3,hcp,EXENATIDE,0,0.48,0.03,7.67,0,0.26,0.02,4.1,-12.61,False,False,True
+Suicidality and self-harm,SUICIDAL IDEATION,5,all,SEMAGLUTIDE,780,2.12,1.98,2.28,943,0.92,0.87,0.99,-0.22,True,False,False
+Suicidality and self-harm,SUICIDAL IDEATION,5,all,LIRAGLUTIDE,145,1.14,0.96,1.34,212,0.6,0.53,0.69,-0.95,False,False,True
+Suicidality and self-harm,SUICIDAL IDEATION,5,all,TIRZEPATIDE,467,0.79,0.72,0.86,532,0.32,0.3,0.35,-1.75,False,False,True
+Suicidality and self-harm,SUICIDAL IDEATION,5,all,DULAGLUTIDE,93,0.28,0.23,0.35,164,0.18,0.16,0.21,-2.7,False,False,True
+Suicidality and self-harm,SUICIDAL IDEATION,5,all,EXENATIDE,48,0.4,0.3,0.53,61,0.18,0.14,0.23,-2.85,False,False,True
+Suicidality and self-harm,SUICIDAL IDEATION,5,hcp,SEMAGLUTIDE,376,3.71,3.35,4.11,493,1.07,0.98,1.17,-0.06,True,False,False
+Suicidality and self-harm,SUICIDAL IDEATION,5,hcp,LIRAGLUTIDE,72,1.78,1.41,2.25,128,0.7,0.59,0.83,-0.8,True,False,False
+Suicidality and self-harm,SUICIDAL IDEATION,5,hcp,TIRZEPATIDE,115,2.76,2.3,3.32,128,0.68,0.57,0.81,-0.85,True,False,False
+Suicidality and self-harm,SUICIDAL IDEATION,5,hcp,DULAGLUTIDE,27,0.59,0.4,0.86,59,0.28,0.22,0.37,-2.23,False,False,True
+Suicidality and self-harm,SUICIDAL IDEATION,5,hcp,EXENATIDE,11,0.61,0.34,1.1,17,0.21,0.13,0.34,-3.03,False,False,True

@@ -1,0 +1,1 @@
+{"meta": {"results": {"total": 0}}, "results": [], "_query_url": "https://api.fda.gov/drug/event.json?search=receivedate:[20150101+TO+20260630]+AND+patient.drug.activesubstance.activesubstancename.exact:\"SEMAGLUTIDE\"+AND+patient.reaction.reactionmeddrapt.exact:\"NON-ARTERITIC+ANTERIOR+ISCHAEMIC+OPTIC+NEUROPATHY\"&limit=1", "_fetched_utc": "2026-12-14T00:45:01Z"}

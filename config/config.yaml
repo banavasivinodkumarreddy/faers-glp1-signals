@@ -155,3 +155,20 @@ confirmatory:
     SEMAGLUTIDE: [OZEMPIC, WEGOVY, RYBELSUS]
     TIRZEPATIDE: [MOUNJARO, ZEPBOUND]
   canada_events: [IMPAIRED GASTRIC EMPTYING, OPTIC ISCHAEMIC NEUROPATHY, SUICIDAL IDEATION, NAUSEA, VOMITING]
+
+# Sensitivity analysis: related MedDRA Preferred Terms grouped (a report counts
+# once if it has ANY term in the group). Narrow, hand-built groups, not official
+# SMQs (those need a MedDRA licence). Terms checked to exist in FAERS on 2026-12-14.
+term_groups:
+  "Gastrointestinal hypomotility (gastric emptying, ileus)":
+    headline: IMPAIRED GASTRIC EMPTYING
+    terms: [IMPAIRED GASTRIC EMPTYING, GASTROINTESTINAL HYPOMOTILITY, ILEUS, ILEUS PARALYTIC]
+  "Ischaemic optic neuropathy (narrow)":
+    headline: OPTIC ISCHAEMIC NEUROPATHY
+    terms: [OPTIC ISCHAEMIC NEUROPATHY, OPTIC NERVE INFARCTION]
+  "Optic neuropathy (broad)":
+    headline: OPTIC ISCHAEMIC NEUROPATHY
+    terms: [OPTIC ISCHAEMIC NEUROPATHY, OPTIC NERVE INFARCTION, OPTIC NEUROPATHY]
+  "Suicidality and self-harm":
+    headline: SUICIDAL IDEATION
+    terms: [SUICIDAL IDEATION, SUICIDAL BEHAVIOUR, SUICIDE ATTEMPT, COMPLETED SUICIDE, INTENTIONAL SELF-INJURY]

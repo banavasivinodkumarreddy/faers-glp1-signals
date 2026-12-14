@@ -14,6 +14,7 @@ rule all:
         "results/figures/fig13_evidence_scorecard.png",
         "results/tables/confirmatory_summary.csv",
         "results/figures/fig15_interrupted_time_series.png",
+        "results/tables/term_group_sensitivity.csv",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -211,3 +212,20 @@ rule make_figures:
         tts_fig="results/figures/fig8_time_to_signal.png",
     script:
         "workflow/scripts/make_figures.py"
+
+rule fetch_term_groups:
+    """Counts for grouped MedDRA terms (sensitivity analysis)."""
+    output:
+        counts="data/processed/term_group_counts.csv",
+    script:
+        "workflow/scripts/fetch_term_groups.py"
+
+rule score_term_groups:
+    """Grouped terms versus the single headline term."""
+    input:
+        counts=rules.fetch_term_groups.output.counts,
+        signals=rules.score_signals.output.targeted,
+    output:
+        table="results/tables/term_group_sensitivity.csv",
+    script:
+        "workflow/scripts/score_term_groups.py"

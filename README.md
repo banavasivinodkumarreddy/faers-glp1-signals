@@ -44,6 +44,17 @@ A draft research letter written to the READUS-PV reporting guideline is in [`pap
 ![Negative controls and replication](results/figures/fig14_negative_controls_replication.png)
 ![Interrupted time series](results/figures/fig15_interrupted_time_series.png)
 
+**Grouped-term check (added Dec 14 2026).** One clinical idea can be split across several MedDRA terms, so each headline event was re-tested as a group (a report counts once if it has any term in the group). Table: [`term_group_sensitivity.csv`](results/tables/term_group_sensitivity.csv).
+
+| Group (terms) | Semaglutide ROR, single term | Grouped |
+|---|---|---|
+| Gastric emptying + GI hypomotility + ileus + paralytic ileus | 93 | 42 (40 to 43) |
+| Ischaemic optic neuropathy + optic nerve infarction | 93 | 90 (83 to 98) |
+| Plus optic neuropathy (broad) | 93 | 48 (45 to 52) |
+| Suicidal ideation + behaviour + attempt + completed suicide + self-injury | 2.1 | **0.92 (0.87 to 0.99)** |
+
+The gastric emptying and NAION signals stay very strong when grouped. The suicidal ideation signal **disappears** once the more serious suicidality terms are included (also in health-professional reports, 1.07, 0.98 to 1.17). That fits a signal driven by reporting of thoughts, not acts, and agrees with the FDA's January 2026 decision to remove the suicidality warning.
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -111,7 +122,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 23 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 24 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -148,7 +159,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Weber effect.** Newer drugs (tirzepatide, 2022) are early in their reporting curve; older ones (exenatide, 2005) are late. Cross-drug comparison is not a safety ranking.
 * **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well.
 * **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. For the five headline pairs, a deduplicated, suspect-only recount changes no conclusion; for all other pairs this was not done.
-* **Single Preferred Terms.** Related terms (for example "Ileus" and "Ileus paralytic") are analysed separately, not grouped into MedDRA SMQs.
+* **Single Preferred Terms.** The main tables use single Preferred Terms. A grouped-term check covers the three headline events only, with hand-built groups rather than official MedDRA SMQs (those need a licence).
 * **Multiple testing.** Many pairs were tested with no correction. Expect some false signals.
 * **IC, not EBGM.** The FDA's EBGM needs a model fitted to the whole database, so the WHO's information component is used instead.
 * **Time to signal uses date received**, not the date the event happened, and a lenient rule. "First flagged" means "first hint".
@@ -166,7 +177,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Check the FDA references against fda.gov (done Dec 11 2026: NAION warning confirmed, and the January 2026 FDA removal of the suicidality warning added). EMA links still to be re-checked
 - [x] Add a citation file (`CITATION.cff`, done Dec 12 2026). A Zenodo DOI can follow once the GitHub to Zenodo link is switched on
 - [x] Pin the software environment and rebuild from scratch (done Dec 13 2026, `requirements-lock.txt`). The rebuild on newer pandas exposed an unstable sort in deduplication that kept a different copy of tied reports; it is now deterministic. One extra gastric emptying onset date was kept (median 89 days, n=1,713, was 88, n=1,712); no conclusion changed
-- [ ] Group related MedDRA terms (for example all optic nerve terms) and re-test the headline signals
+- [x] Group related MedDRA terms and re-test the headline signals (done Dec 14 2026, see *Grouped-term check* below)
 - [ ] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC
 - [ ] Compare against people on other weight-loss or diabetes drugs to test confounding by indication
 - [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs

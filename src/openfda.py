@@ -53,6 +53,12 @@ def event_clause(event: str) -> str:
     return f"patient.reaction.reactionmeddrapt.exact:{phrase(event)}"
 
 
+def events_clause(events: list[str]) -> str:
+    """Match a report that has ANY of the listed Preferred Terms."""
+    return ("patient.reaction.reactionmeddrapt.exact:("
+            + "+".join(phrase(e) for e in events) + ")")
+
+
 def _get(url: str) -> dict:
     """GET a URL with caching and polite retries. Returns parsed JSON."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)

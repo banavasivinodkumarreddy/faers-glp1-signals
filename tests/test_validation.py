@@ -128,3 +128,9 @@ def test_binary_segmentation_two_steps():
 def test_binary_segmentation_ignores_flat_series():
     n = np.full(30, 1000.0)
     assert binary_segmentation(np.full(30, 10.0), n) == []
+
+
+def test_events_clause_matches_any_term():
+    from src.openfda import events_clause
+    c = events_clause(["ILEUS", "ILEUS PARALYTIC"])
+    assert c == 'patient.reaction.reactionmeddrapt.exact:("ILEUS"+"ILEUS+PARALYTIC")'
