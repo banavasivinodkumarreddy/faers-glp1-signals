@@ -55,6 +55,17 @@ A draft research letter written to the READUS-PV reporting guideline is in [`pap
 
 The gastric emptying and NAION signals stay very strong when grouped. The suicidal ideation signal **disappears** once the more serious suicidality terms are included (also in health-professional reports, 1.07, 0.98 to 1.17). That fits a signal driven by reporting of thoughts, not acts, and agrees with the FDA's January 2026 decision to remove the suicidality warning.
 
+**EBGM check (added Dec 15 2026).** EBGM is the Bayesian measure the FDA itself uses (MGPS, DuMouchel 1999). It shrinks small counts towards the average, and its usual signal rule (lower 5% limit EB05 of at least 2) is stricter than "ROR lower limit above 1". Table: [`ebgm_targeted.csv`](results/tables/ebgm_targeted.csv).
+
+| Pair | EBGM (EB05 to EB95) | Signal by EBGM? |
+|---|---|---|
+| Semaglutide + impaired gastric emptying | 57 (56 to 59) | Yes |
+| Semaglutide + NAION | 58 (55 to 61) | Yes |
+| Tirzepatide + NAION | 6.3 (5.5 to 7.2) | Yes |
+| Semaglutide + suicidal ideation | 2.1 (1.98 to 2.2) | **No**, just under the line |
+
+Of 67 targeted pairs flagged by ROR, 53 are also flagged by EBGM; the other 14 are weak (ROR around 1.5 to 2.2). EBGM values are smaller than ROR because EBGM compares with all reports while ROR compares with reports *without* the drug; the ranking is the same.
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -122,7 +133,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 24 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 25 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -161,7 +172,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. For the five headline pairs, a deduplicated, suspect-only recount changes no conclusion; for all other pairs this was not done.
 * **Single Preferred Terms.** The main tables use single Preferred Terms. A grouped-term check covers the three headline events only, with hand-built groups rather than official MedDRA SMQs (those need a licence).
 * **Multiple testing.** Many pairs were tested with no correction. Expect some false signals.
-* **IC, not EBGM.** The FDA's EBGM needs a model fitted to the whole database, so the WHO's information component is used instead.
+* **Approximate EBGM.** The FDA fits the EBGM prior to every drug-event pair in FAERS. The free API cannot give that, so the prior here is fitted to the 538 drug-event cells we have (each drug's 100 most reported events plus the targeted events).
 * **Time to signal uses date received**, not the date the event happened, and a lenient rule. "First flagged" means "first hint".
 * **Pre-approval reports.** Semaglutide and tirzepatide have reports from clinical trials before approval, so some signals appear before launch.
 * **Attention and exposure proxies.** Wikipedia and PubMed only approximate attention; monthly series are short and Granger tests are exploratory. Medicare Part D under-represents younger and weight-loss users.
@@ -178,7 +189,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Add a citation file (`CITATION.cff`, done Dec 12 2026). A Zenodo DOI can follow once the GitHub to Zenodo link is switched on
 - [x] Pin the software environment and rebuild from scratch (done Dec 13 2026, `requirements-lock.txt`). The rebuild on newer pandas exposed an unstable sort in deduplication that kept a different copy of tied reports; it is now deterministic. One extra gastric emptying onset date was kept (median 89 days, n=1,713, was 88, n=1,712); no conclusion changed
 - [x] Group related MedDRA terms and re-test the headline signals (done Dec 14 2026, see *Grouped-term check* below)
-- [ ] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC
+- [x] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC (done Dec 15 2026, see *EBGM check* below)
 - [ ] Compare against people on other weight-loss or diabetes drugs to test confounding by indication
 - [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs
 - [ ] Deploy the Streamlit app

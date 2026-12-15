@@ -15,6 +15,7 @@ rule all:
         "results/tables/confirmatory_summary.csv",
         "results/figures/fig15_interrupted_time_series.png",
         "results/tables/term_group_sensitivity.csv",
+        "results/tables/ebgm_targeted.csv",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -229,3 +230,15 @@ rule score_term_groups:
         table="results/tables/term_group_sensitivity.csv",
     script:
         "workflow/scripts/score_term_groups.py"
+
+rule score_ebgm:
+    """EBGM (FDA MGPS) for the targeted events."""
+    input:
+        screen=rules.fetch_counts.output.screen,
+        targeted=rules.fetch_counts.output.targeted,
+        signals=rules.score_signals.output.targeted,
+    output:
+        table="results/tables/ebgm_targeted.csv",
+        prior="results/tables/ebgm_prior.json",
+    script:
+        "workflow/scripts/score_ebgm.py"

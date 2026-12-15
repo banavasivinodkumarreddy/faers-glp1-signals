@@ -134,3 +134,18 @@ def test_events_clause_matches_any_term():
     from src.openfda import events_clause
     c = events_clause(["ILEUS", "ILEUS PARALYTIC"])
     assert c == 'patient.reaction.reactionmeddrapt.exact:("ILEUS"+"ILEUS+PARALYTIC")'
+
+
+def test_ebgm_shrinks_small_counts_not_large_ones():
+    from src.ebgm import fit_prior, posterior
+    rng = np.random.default_rng(1)
+    E = rng.uniform(0.5, 50, 400)
+    lam = np.where(rng.random(400) < 0.8, rng.gamma(4, 0.25, 400), rng.gamma(2, 3, 400))
+    n = rng.poisson(lam * E)
+    prior = fit_prior(n, E)
+    assert prior["converged"]
+    post = posterior(np.array([2, 2000]), np.array([0.1, 100.0]), prior)
+    # 2 reports vs 0.1 expected (ratio 20) is pulled far down; 2000 vs 100 stays near 20
+    assert post["EBGM"][0] < 10
+    assert abs(post["EBGM"][1] - 20) < 0.5
+    assert np.all(post["EB05"] < post["EBGM"]) and np.all(post["EBGM"] < post["EB95"])
