@@ -66,6 +66,17 @@ The gastric emptying and NAION signals stay very strong when grouped. The suicid
 
 Of 67 targeted pairs flagged by ROR, 53 are also flagged by EBGM; the other 14 are weak (ROR around 1.5 to 2.2). EBGM values are smaller than ROR because EBGM compares with all reports while ROR compares with reports *without* the drug; the ranking is the same.
 
+**Weight-loss drug comparator (added Dec 16 2026).** Many people take semaglutide and tirzepatide for weight loss, not diabetes, so they were also compared with reports for drugs used only for weight loss (phentermine, orlistat, lorcaserin, setmelanotide; 14,344 reports with no GLP-1 drug). Table: [`comparator_obesity.csv`](results/tables/comparator_obesity.csv).
+
+| Pair | ROR vs diabetes drugs | ROR vs weight-loss drugs (95% CI) |
+|---|---|---|
+| Semaglutide + impaired gastric emptying | 76 | 72 (36 to 143) |
+| Semaglutide + NAION | 105 | no NAION reports for weight-loss drugs, lower limit 16 |
+| Tirzepatide + NAION | 11 | no comparator reports, lower limit 1.7 (very uncertain) |
+| Semaglutide + suicidal ideation | 4.5 | **1.18 (0.95 to 1.46), no signal** |
+
+Gastric emptying and NAION stay strong against people treated for the same condition. Suicidal ideation does not: against other weight-loss drugs it is reported about as often, which points to the population (people treated for obesity) rather than the drug. This is the third check, with grouped terms and EBGM, in which that signal fades.
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -168,7 +179,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Only a rough denominator.** FAERS itself has no count of users. Medicare Part D claims give a partial denominator (older adults only, not weight-loss users paying cash), so the per-claim rates are trends, not true risks.
 * **Under-reporting and stimulated reporting.** Most events are never reported; media, warnings and lawsuits inflate others. The GLP-1 drugs have had enormous media attention.
 * **Weber effect.** Newer drugs (tirzepatide, 2022) are early in their reporting curve; older ones (exenatide, 2005) are late. Cross-drug comparison is not a safety ranking.
-* **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well.
+* **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well. A second comparator of weight-loss-only drugs (phentermine, orlistat, lorcaserin, setmelanotide; 14,344 reports) covers that, but it is small, so rare events have few or no comparator cases.
 * **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. For the five headline pairs, a deduplicated, suspect-only recount changes no conclusion; for all other pairs this was not done.
 * **Single Preferred Terms.** The main tables use single Preferred Terms. A grouped-term check covers the three headline events only, with hand-built groups rather than official MedDRA SMQs (those need a licence).
 * **Multiple testing.** Many pairs were tested with no correction. Expect some false signals.
@@ -190,7 +201,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Pin the software environment and rebuild from scratch (done Dec 13 2026, `requirements-lock.txt`). The rebuild on newer pandas exposed an unstable sort in deduplication that kept a different copy of tied reports; it is now deterministic. One extra gastric emptying onset date was kept (median 89 days, n=1,713, was 88, n=1,712); no conclusion changed
 - [x] Group related MedDRA terms and re-test the headline signals (done Dec 14 2026, see *Grouped-term check* below)
 - [x] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC (done Dec 15 2026, see *EBGM check* below)
-- [ ] Compare against people on other weight-loss or diabetes drugs to test confounding by indication
+- [x] Compare against people on weight-loss drugs to test confounding by indication (done Dec 16 2026, see *Weight-loss drug comparator* below)
 - [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs
 - [ ] Deploy the Streamlit app
 

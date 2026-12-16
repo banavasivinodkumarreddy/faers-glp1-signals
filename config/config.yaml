@@ -56,6 +56,18 @@ comparator_drugs:
   - ERTUGLIFLOZIN
   - ERTUGLIFLOZIN PIDOLATE
 
+# Second, obesity-matched comparator (added Dec 2026): drugs used only for
+# weight loss. Semaglutide and tirzepatide are often prescribed for weight
+# loss, so diabetes drugs alone are an imperfect comparator. Naltrexone /
+# bupropion is left out because each part is mostly used for other reasons.
+obesity_comparator_drugs:
+  - PHENTERMINE
+  - PHENTERMINE HYDROCHLORIDE
+  - ORLISTAT
+  - LORCASERIN
+  - LORCASERIN HYDROCHLORIDE
+  - SETMELANOTIDE
+
 # Quarterly reporting trend for a few debated pairs (stimulated reporting check)
 trend_drugs:
   - SEMAGLUTIDE

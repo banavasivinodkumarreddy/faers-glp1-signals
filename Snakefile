@@ -16,6 +16,7 @@ rule all:
         "results/figures/fig15_interrupted_time_series.png",
         "results/tables/term_group_sensitivity.csv",
         "results/tables/ebgm_targeted.csv",
+        "results/tables/comparator_obesity.csv",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -242,3 +243,20 @@ rule score_ebgm:
         prior="results/tables/ebgm_prior.json",
     script:
         "workflow/scripts/score_ebgm.py"
+
+rule fetch_obesity_comparator:
+    """Counts for the weight-loss-drug comparator."""
+    output:
+        counts="data/processed/obesity_comparator_counts.csv",
+    script:
+        "workflow/scripts/fetch_obesity_comparator.py"
+
+rule score_obesity_comparator:
+    """ROR against weight-loss drugs, next to the diabetes-drug comparator."""
+    input:
+        counts=rules.fetch_obesity_comparator.output.counts,
+        diabetes=rules.score_extra.output.comparator,
+    output:
+        table="results/tables/comparator_obesity.csv",
+    script:
+        "workflow/scripts/score_obesity_comparator.py"
