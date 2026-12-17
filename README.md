@@ -202,7 +202,8 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Group related MedDRA terms and re-test the headline signals (done Dec 14 2026, see *Grouped-term check* below)
 - [x] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC (done Dec 15 2026, see *EBGM check* below)
 - [x] Compare against people on weight-loss drugs to test confounding by indication (done Dec 16 2026, see *Weight-loss drug comparator* below)
-- [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs
+- [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs (waiting: the FDA download host fis.fda.gov needs to be allowed in the cloud environment)
+- [x] Plain-word explainer and interview answers for the three new checks ([docs/08](docs/08_sensitivity_checks.md), Dec 17 2026)
 - [ ] Deploy the Streamlit app
 
 ## Data and licence
