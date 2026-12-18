@@ -33,7 +33,8 @@ def load():
 targeted, screen, comparator, tts, curves = load()
 drugs = sorted(targeted["drug"].unique())
 
-tab6, tab7, tab1, tab4, tab5, tab2, tab3 = st.tabs(["Signal validation", "Confirmatory tests",
+tab6, tab7, tab8, tab1, tab4, tab5, tab2, tab3 = st.tabs(["Signal validation", "Confirmatory tests",
+                                             "Sensitivity checks",
                                              "Targeted events",
                                              "Diabetes-drug comparator", "Time to signal",
                                              "Untargeted screen", "How to read this"])
@@ -45,7 +46,7 @@ with tab6:
     cp = pd.read_csv(TABLES / "change_points.csv")
     st.dataframe(cp[["drug", "event", "change_quarter", "cumulative_ROR_before_change",
                      "signal_before_change", "cumulative_ROR_end", "inflation_factor"]]
-                 .style.format(precision=2), use_container_width=True)
+                 .style.format(precision=2), width="stretch")
     pair = st.selectbox("Signal", (sc.drug + " + " + sc.event).unique())
     d6, e6 = pair.split(" + ", 1)
     icon = {"supports": "✅", "mixed": "🟡", "against": "❌"}
@@ -56,9 +57,33 @@ with tab7:
     st.markdown("Four tests written into **paper/protocol.md** before they were run: negative "
                 "controls, interrupted time series at fixed external dates, a deduplicated "
                 "suspect-only recount and replication in Canada Vigilance. See docs/07_confirmatory.md.")
-    st.dataframe(pd.read_csv(TABLES / "confirmatory_summary.csv"), use_container_width=True)
+    st.dataframe(pd.read_csv(TABLES / "confirmatory_summary.csv"), width="stretch")
     st.image(str(TABLES.parent / "figures" / "fig14_negative_controls_replication.png"))
     st.image(str(TABLES.parent / "figures" / "fig15_interrupted_time_series.png"))
+
+with tab8:
+    st.markdown("Three more ways to break a signal: related terms grouped, the FDA's EBGM "
+                "measure, and people on weight-loss-only drugs as the comparator. "
+                "See docs/08_sensitivity_checks.md.")
+    d8 = st.selectbox("Drug", drugs, index=drugs.index("SEMAGLUTIDE"), key="d8")
+    st.subheader("Grouped MedDRA terms")
+    g = pd.read_csv(TABLES / "term_group_sensitivity.csv")
+    st.dataframe(g[(g.drug == d8) & (g.stratum == "all")][
+        ["group", "n_terms", "a_single", "ROR_single", "a", "ROR", "ROR_lo", "ROR_hi",
+         "same_conclusion"]].style.format(precision=2), width="stretch")
+    st.subheader("EBGM (signal if EB05 is at least 2)")
+    eb = pd.read_csv(TABLES / "ebgm_targeted.csv")
+    st.dataframe(eb[eb.drug == d8][["event", "a", "E", "EBGM", "EB05", "EB95", "signal_ebgm",
+                                    "ROR", "signal_ror"]].style.format(precision=2),
+                 width="stretch")
+    st.subheader("Weight-loss drug comparator")
+    ob = pd.read_csv(TABLES / "comparator_obesity.csv")
+    st.dataframe(ob[ob.drug == d8][["event", "a", "ROR_vs_diabetes_drugs", "comparator_events",
+                                    "ROR_vs_obesity_drugs", "ROR_lo_vs_obesity_drugs",
+                                    "ROR_hi_vs_obesity_drugs", "signal_vs_obesity_drugs",
+                                    "zero_cell_corrected"]].style.format(precision=2),
+                 width="stretch")
+    st.caption("Rows with zero_cell_corrected = True had no comparator cases; read only the lower limit.")
 
 with tab1:
     c1, c2 = st.columns(2)
@@ -74,7 +99,7 @@ with tab1:
            "signal_evans", "signal_ror", "signal_ic"]]
         .rename(columns={"a": "reports with drug and event", "n_drug": "reports with drug"})
         .style.format(precision=2),
-        use_container_width=True,
+        width="stretch",
     )
     st.caption("Bars show the reporting odds ratio. 1 means 'reported as often as for other drugs'.")
     st.bar_chart(e["ROR"])
@@ -87,7 +112,7 @@ with tab4:
     st.dataframe(comparator[comparator.event == ev].set_index("drug")[
         ["a", "ROR_all_drugs", "ROR_lo_all_drugs", "ROR_vs_diabetes_drugs",
          "ROR_lo_vs_diabetes_drugs", "ROR_hi_vs_diabetes_drugs", "signal_vs_diabetes_drugs"]]
-        .style.format(precision=2), use_container_width=True)
+        .style.format(precision=2), width="stretch")
 
 with tab5:
     st.markdown("Rebuilding the 2x2 table quarter by quarter shows when routine monitoring "
@@ -100,7 +125,7 @@ with tab5:
     st.line_chart(cur[["ROR_lo"]].rename(columns={"ROR_lo": "cumulative ROR, lower 95% CI"}))
     row = tts[(tts.drug == d5) & (tts.event == e5)].iloc[0]
     st.write(f"First flagged: **{row.first_signal_quarter if isinstance(row.first_signal_quarter, str) else 'never'}**")
-    st.dataframe(tts[tts.drug == d5].set_index("event"), use_container_width=True)
+    st.dataframe(tts[tts.drug == d5].set_index("event"), width="stretch")
 
 with tab2:
     drug = st.selectbox("Drug", drugs, key="screen_drug")
@@ -109,7 +134,7 @@ with tab2:
     st.dataframe(
         s.sort_values("ROR_lo", ascending=False)[["event", "a", "ROR", "ROR_lo", "ROR_hi", "PRR"]]
         .style.format(precision=2),
-        use_container_width=True, height=500,
+        width="stretch", height=500,
     )
     st.caption("Ranked by the lower end of the 95% CI. Many top rows are dosing or device "
                "issues, which are real reporting patterns but not pharmacology.")

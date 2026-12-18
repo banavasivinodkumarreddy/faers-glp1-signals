@@ -144,7 +144,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 25 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 26 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -204,7 +204,8 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Compare against people on weight-loss drugs to test confounding by indication (done Dec 16 2026, see *Weight-loss drug comparator* below)
 - [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs (waiting: the FDA download host fis.fda.gov needs to be allowed in the cloud environment)
 - [x] Plain-word explainer and interview answers for the three new checks ([docs/08](docs/08_sensitivity_checks.md), Dec 17 2026)
-- [ ] Deploy the Streamlit app
+- [x] App: new *Sensitivity checks* tab for grouped terms, EBGM and the weight-loss comparator, deprecated Streamlit options replaced, and a smoke test (Dec 18 2026)
+- [ ] Deploy the Streamlit app (needs a one-time sign-in at share.streamlit.io)
 
 ## Data and licence
 

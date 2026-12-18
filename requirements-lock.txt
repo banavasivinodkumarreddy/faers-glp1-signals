@@ -9,3 +9,4 @@ matplotlib==3.11.2
 PyYAML==6.0.4
 snakemake==9.27.2
 pytest==9.2.0
+streamlit==1.68.0
