@@ -77,6 +77,10 @@ Of 67 targeted pairs flagged by ROR, 53 are also flagged by EBGM; the other 14 a
 
 Gastric emptying and NAION stay strong against people treated for the same condition. Suicidal ideation does not: against other weight-loss drugs it is reported about as often, which points to the population (people treated for obesity) rather than the drug. This is the third check, with grouped terms and EBGM, in which that signal fades.
 
+**Full case-level deduplication (added Dec 18 2026).** openFDA keeps one record per report but does not merge follow-up reports about the same case. The FDA's quarterly FAERS files (2015 Q1 to 2026 Q2, 46 quarters, 18.6 million report versions) were downloaded and deduplicated the way the FDA recommends: latest version of each case, deleted cases removed, giving 15.8 million cases. Each targeted pair was then recounted with the drug in a **suspect** role only. Table: [`dedup_all_pairs.csv`](results/tables/dedup_all_pairs.csv).
+
+84 of 85 pairs reach the same conclusion. The headline signals get slightly stronger: semaglutide + gastric emptying ROR 93 to 113, + NAION 93 to 113, + suicidal ideation 2.1 to 2.4. The one change is semaglutide + alopecia, which becomes a borderline signal (ROR 1.08, lower limit 1.02). Code: [`fetch_faers_quarterly.py`](workflow/scripts/fetch_faers_quarterly.py), [`score_dedup_all.py`](workflow/scripts/score_dedup_all.py).
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -144,7 +148,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 26 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 27 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -180,7 +184,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Under-reporting and stimulated reporting.** Most events are never reported; media, warnings and lawsuits inflate others. The GLP-1 drugs have had enormous media attention.
 * **Weber effect.** Newer drugs (tirzepatide, 2022) are early in their reporting curve; older ones (exenatide, 2005) are late. Cross-drug comparison is not a safety ranking.
 * **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well. A second comparator of weight-loss-only drugs (phentermine, orlistat, lorcaserin, setmelanotide; 14,344 reports) covers that, but it is small, so rare events have few or no comparator cases.
-* **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. For the five headline pairs, a deduplicated, suspect-only recount changes no conclusion; for all other pairs this was not done.
+* **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. A case-level deduplicated, suspect-only recount of all 85 targeted pairs from the FDA's quarterly files changes one conclusion (semaglutide + alopecia becomes a marginal signal).
 * **Single Preferred Terms.** The main tables use single Preferred Terms. A grouped-term check covers the three headline events only, with hand-built groups rather than official MedDRA SMQs (those need a licence).
 * **Multiple testing.** Many pairs were tested with no correction. Expect some false signals.
 * **Approximate EBGM.** The FDA fits the EBGM prior to every drug-event pair in FAERS. The free API cannot give that, so the prior here is fitted to the 538 drug-event cells we have (each drug's 100 most reported events plus the targeted events).
@@ -202,7 +206,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Group related MedDRA terms and re-test the headline signals (done Dec 14 2026, see *Grouped-term check* below)
 - [x] Add the FDA's Bayesian measure (EBGM) next to PRR, ROR and IC (done Dec 15 2026, see *EBGM check* below)
 - [x] Compare against people on weight-loss drugs to test confounding by indication (done Dec 16 2026, see *Weight-loss drug comparator* below)
-- [ ] Deduplicate all pairs from the quarterly FAERS files, not only the five headline pairs (waiting: the FDA download host fis.fda.gov needs to be allowed in the cloud environment)
+- [x] Deduplicate all pairs from the quarterly FAERS files (done Dec 18 2026, see *Full case-level deduplication* below)
 - [x] Plain-word explainer and interview answers for the three new checks ([docs/08](docs/08_sensitivity_checks.md), Dec 17 2026)
 - [x] App: new *Sensitivity checks* tab for grouped terms, EBGM and the weight-loss comparator, deprecated Streamlit options replaced, and a smoke test (Dec 18 2026)
 - [ ] Deploy the Streamlit app (needs a one-time sign-in at share.streamlit.io)

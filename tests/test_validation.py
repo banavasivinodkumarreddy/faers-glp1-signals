@@ -149,3 +149,12 @@ def test_ebgm_shrinks_small_counts_not_large_ones():
     assert post["EBGM"][0] < 10
     assert abs(post["EBGM"][1] - 20) < 0.5
     assert np.all(post["EB05"] < post["EBGM"]) and np.all(post["EBGM"] < post["EB95"])
+
+
+def test_deduplicate_cases_keeps_latest_version_and_drops_deleted():
+    from src.faers_ascii import deduplicate_cases
+    r = pd.DataFrame(dict(caseid=["1", "1", "2", "3"], caseversion=["1", "2", "1", "1"],
+                          primaryid=["11", "12", "21", "31"],
+                          fda_dt=["20200101", "20210101", "20200101", "20200101"]))
+    out = deduplicate_cases(r, deleted={"3"})
+    assert sorted(out.primaryid) == ["12", "21"]
