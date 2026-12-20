@@ -148,7 +148,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 27 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 28 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 
@@ -186,7 +186,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Confounding by indication.** Partly handled with a DPP-4 and SGLT2 comparator. But semaglutide and tirzepatide are also used for weight loss in people without diabetes, so that comparator fits them less well. A second comparator of weight-loss-only drugs (phentermine, orlistat, lorcaserin, setmelanotide; 14,344 reports) covers that, but it is small, so rare events have few or no comparator cases.
 * **Drug role and duplicates.** In the main counts a report counts if the drug is mentioned at all, and openFDA's search cannot tie role to a drug entry. A case-level deduplicated, suspect-only recount of all 85 targeted pairs from the FDA's quarterly files changes one conclusion (semaglutide + alopecia becomes a marginal signal).
 * **Single Preferred Terms.** The main tables use single Preferred Terms. A grouped-term check covers the three headline events only, with hand-built groups rather than official MedDRA SMQs (those need a licence).
-* **Multiple testing.** Many pairs were tested with no correction. Expect some false signals.
+* **Multiple testing.** 538 pairs were tested. A Benjamini-Hochberg false discovery rate check ([`fdr_all_pairs.csv`](results/tables/fdr_all_pairs.csv)) keeps all 359 ROR signals (largest q 0.029), and even a Bonferroni correction keeps 347, because FAERS counts are large. Multiple testing is therefore not what limits these results; reporting bias is.
 * **Approximate EBGM.** The FDA fits the EBGM prior to every drug-event pair in FAERS. The free API cannot give that, so the prior here is fitted to the 538 drug-event cells we have (each drug's 100 most reported events plus the targeted events).
 * **Time to signal uses date received**, not the date the event happened, and a lenient rule. "First flagged" means "first hint".
 * **Pre-approval reports.** Semaglutide and tirzepatide have reports from clinical trials before approval, so some signals appear before launch.
@@ -210,6 +210,14 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 - [x] Plain-word explainer and interview answers for the three new checks ([docs/08](docs/08_sensitivity_checks.md), Dec 17 2026)
 - [x] App: new *Sensitivity checks* tab for grouped terms, EBGM and the weight-loss comparator, deprecated Streamlit options replaced, and a smoke test (Dec 18 2026)
 - [ ] Deploy the Streamlit app (needs a one-time sign-in at share.streamlit.io)
+
+Added Dec 19 2026, from the limitations below:
+
+- [x] Correct for multiple testing (false discovery rate over all 538 pairs; Dec 19 2026)
+- [ ] Time to signal by event date instead of date received, where the event date is known
+- [ ] Re-check the two EMA references on ema.europa.eu
+- [ ] Repeat the main results on FAERS 2026 Q3 when the FDA publishes it
+- [ ] Update the manuscript with this month's checks (grouped terms, EBGM, weight-loss comparator, full deduplication, FDR)
 
 ## Data and licence
 

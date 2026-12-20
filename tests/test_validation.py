@@ -158,3 +158,9 @@ def test_deduplicate_cases_keeps_latest_version_and_drops_deleted():
                           fda_dt=["20200101", "20210101", "20200101", "20200101"]))
     out = deduplicate_cases(r, deleted={"3"})
     assert sorted(out.primaryid) == ["12", "21"]
+
+
+def test_bh_qvalues_match_hand_calculation():
+    from src.disproportionality import bh_qvalues
+    # p sorted: 0.01, 0.02, 0.03, 0.5 -> raw 0.04, 0.04, 0.04, 0.5
+    assert np.allclose(bh_qvalues([0.5, 0.01, 0.03, 0.02]), [0.5, 0.04, 0.04, 0.04])

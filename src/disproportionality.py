@@ -126,3 +126,26 @@ def first_signal_quarter(ts: pd.DataFrame, min_cases=3) -> pd.DataFrame:
     c["ROR"], c["ROR_lo"] = r["ROR"], r["ROR_lo"]
     c["signal"] = (c["a"] >= min_cases) & (c["ROR_lo"] > 1)
     return c
+
+
+def ror_pvalue(a, b, c, d) -> np.ndarray:
+    """One-sided p-value for ROR > 1 (Wald test on log ROR), the direction a
+    signal rule looks at. Haldane correction as in disproportionality()."""
+    from scipy.stats import norm
+    a, b, c, d = (np.asarray(x, dtype=float) for x in (a, b, c, d))
+    zero = (a == 0) | (b == 0) | (c == 0) | (d == 0)
+    a, b, c, d = (np.where(zero, x + 0.5, x) for x in (a, b, c, d))
+    z = np.log(a * d / (b * c)) / np.sqrt(1 / a + 1 / b + 1 / c + 1 / d)
+    return norm.sf(z)
+
+
+def bh_qvalues(p) -> np.ndarray:
+    """Benjamini-Hochberg false discovery rate q-values."""
+    p = np.asarray(p, dtype=float)
+    n = len(p)
+    order = np.argsort(p)
+    ranked = p[order] * n / np.arange(1, n + 1)
+    q = np.minimum.accumulate(ranked[::-1])[::-1]
+    out = np.empty(n)
+    out[order] = np.minimum(q, 1.0)
+    return out

@@ -17,6 +17,7 @@ rule all:
         "results/tables/term_group_sensitivity.csv",
         "results/tables/ebgm_targeted.csv",
         "results/tables/comparator_obesity.csv",
+        "results/tables/fdr_all_pairs.csv",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -260,3 +261,13 @@ rule score_obesity_comparator:
         table="results/tables/comparator_obesity.csv",
     script:
         "workflow/scripts/score_obesity_comparator.py"
+
+rule score_fdr:
+    """Benjamini-Hochberg false discovery rate over all pairs tested."""
+    input:
+        targeted=rules.score_signals.output.targeted,
+        screen=rules.score_signals.output.screen,
+    output:
+        table="results/tables/fdr_all_pairs.csv",
+    script:
+        "workflow/scripts/score_fdr.py"
