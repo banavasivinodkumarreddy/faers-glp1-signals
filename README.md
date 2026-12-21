@@ -217,7 +217,7 @@ Added Dec 19 2026, from the limitations below:
 - [ ] Time to signal by event date instead of date received, where the event date is known
 - [ ] Re-check the two EMA references on ema.europa.eu
 - [ ] Repeat the main results on FAERS 2026 Q3 when the FDA publishes it
-- [ ] Update the manuscript with this month's checks (grouped terms, EBGM, weight-loss comparator, full deduplication, FDR)
+- [x] Update the manuscript with this month's checks: new Methods paragraph, Table 4 and limitations, all marked post hoc (Dec 20 2026)
 
 ## Data and licence
 
