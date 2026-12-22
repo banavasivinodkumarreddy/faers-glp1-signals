@@ -81,6 +81,18 @@ Gastric emptying and NAION stay strong against people treated for the same condi
 
 84 of 85 pairs reach the same conclusion. The headline signals get slightly stronger: semaglutide + gastric emptying ROR 93 to 113, + NAION 93 to 113, + suicidal ideation 2.1 to 2.4. The one change is semaglutide + alopecia, which becomes a borderline signal (ROR 1.08, lower limit 1.02). Code: [`fetch_faers_quarterly.py`](workflow/scripts/fetch_faers_quarterly.py), [`score_dedup_all.py`](workflow/scripts/score_dedup_all.py).
 
+**Newest quarter, 2026 Q3 (added Dec 21 2026).** The FDA's July to September 2026 file was added to the deduplicated case data ([`update_quarter.py`](workflow/scripts/update_quarter.py), table [`update_latest_quarter.csv`](results/tables/update_latest_quarter.csv)). Suspect-only, deduplicated ROR, data to June 2026 versus data to September 2026:
+
+| Pair | To June 2026 | To September 2026 |
+|---|---|---|
+| Semaglutide + gastric emptying | 103 (3,373 cases) | 116 (4,487 cases) |
+| Semaglutide + NAION | 112 (839) | 128 (1,129) |
+| Semaglutide + suicidal ideation | 2.4 (700) | 2.3 (755) |
+| Tirzepatide + gastric emptying | 18.6 (1,536) | 17.2 (1,805) |
+| Tirzepatide + NAION | 6.8 (145) | 6.8 (185) |
+
+Every conclusion is unchanged. Gastric emptying and NAION reports for semaglutide are still rising fast (about a third more cases in one quarter), consistent with continuing litigation and publicity after the FDA's November 2026 NAION warning was preceded by months of coverage. Note: when a case is updated in the new quarter its latest version moves there, so the "to June" counts here are slightly lower than in the main deduplication table.
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -216,7 +228,7 @@ Added Dec 19 2026, from the limitations below:
 - [x] Correct for multiple testing (false discovery rate over all 538 pairs; Dec 19 2026)
 - [ ] Time to signal by event date instead of date received, where the event date is known
 - [ ] Re-check the two EMA references on ema.europa.eu
-- [ ] Repeat the main results on FAERS 2026 Q3 when the FDA publishes it
+- [x] Repeat the main results on FAERS 2026 Q3 (published by the FDA; done Dec 21 2026, see *Newest quarter* below)
 - [x] Update the manuscript with this month's checks: new Methods paragraph, Table 4 and limitations, all marked post hoc (Dec 20 2026)
 
 ## Data and licence

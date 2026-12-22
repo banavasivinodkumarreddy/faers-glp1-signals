@@ -23,7 +23,9 @@ start, end = cfg["date_start"], cfg["date_end"]
 
 if len(sys.argv) < 2 or sys.argv[1] != "--score-only":
     parts, deleted = [], set()
-    for f in sorted(RAW.glob("*.csv.gz")):
+    last_q = f"{end[:4]}q{(int(end[4:6]) - 1) // 3 + 1}"
+    files = [f for f in sorted(RAW.glob("*.csv.gz")) if f.name[:6] <= last_q]
+    for f in files:
         parts.append(pd.read_csv(f, dtype={"primaryid": str, "caseid": str,
                                            "caseversion": str, "fda_dt": str}))
         deleted |= set(json.load(open(str(f).replace(".csv.gz", "_deleted.json"))))
