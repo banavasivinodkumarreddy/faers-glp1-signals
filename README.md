@@ -91,7 +91,7 @@ Gastric emptying and NAION stay strong against people treated for the same condi
 | Tirzepatide + gastric emptying | 18.6 (1,536) | 17.2 (1,805) |
 | Tirzepatide + NAION | 6.8 (145) | 6.8 (185) |
 
-Every conclusion is unchanged. Gastric emptying and NAION reports for semaglutide are still rising fast (about a third more cases in one quarter), consistent with continuing litigation and publicity after the FDA's November 2026 NAION warning was preceded by months of coverage. Note: when a case is updated in the new quarter its latest version moves there, so the "to June" counts here are slightly lower than in the main deduplication table.
+Every conclusion is unchanged. Gastric emptying and NAION reports for semaglutide are still rising fast (about a third more cases in one quarter), consistent with continuing litigation and media coverage in the months before the FDA's November 2026 NAION warning. Note: when a case is updated in the new quarter its latest version moves there, so the "to June" counts here are slightly lower than in the main deduplication table.
 
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
