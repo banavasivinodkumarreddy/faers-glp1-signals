@@ -93,6 +93,18 @@ Gastric emptying and NAION stay strong against people treated for the same condi
 
 Every conclusion is unchanged. Gastric emptying and NAION reports for semaglutide are still rising fast (about a third more cases in one quarter), consistent with continuing litigation and media coverage in the months before the FDA's November 2026 NAION warning. Note: when a case is updated in the new quarter its latest version moves there, so the "to June" counts here are slightly lower than in the main deduplication table.
 
+**When events happened versus when they were reported (added Dec 22 2026).** Using the FDA quarterly files, each deduplicated case with a month-level event date (6.5 million cases, suspect role) was placed in a quarter twice: by when the event happened and by when the case was first reported. Tables: [`time_to_signal_event_date.csv`](results/tables/time_to_signal_event_date.csv), [`report_lag_headline.csv`](results/tables/report_lag_headline.csv).
+
+| Pair | Signal by event date | Signal by report date | Median delay from event to report | Reported more than a year late |
+|---|---|---|---|---|
+| Semaglutide + gastric emptying | 2015 Q1 or earlier | 2019 Q3 | 32 months | 89% |
+| Tirzepatide + gastric emptying | 2016 Q2 | 2023 Q1 | 25 months | 75% |
+| Semaglutide + NAION | 2019 Q4 | 2024 Q1 | 12 months | 49% |
+| Tirzepatide + NAION | 2024 Q2 | 2025 Q1 | 2 months | 20% |
+| Semaglutide + suicidal ideation | 2023 Q1 | 2023 Q3 | 3 months | 18% |
+
+Most gastric emptying reports describe events that happened **years earlier**, the pattern expected when lawsuits prompt people to report old events (catch-up reporting). Half of the semaglutide NAION reports also arrived a year or more late. Suicidal ideation reports were mostly prompt. Caveats: events before 2015 are counted in 2015 Q1; event dates before a drug's approval come from clinical trials or data entry errors; only cases with a month-level event date are used (about 40%).
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -200,7 +212,7 @@ docs/                       plain-language explainer, results, interview Q&A
 * **Single Preferred Terms.** The main tables use single Preferred Terms. A grouped-term check covers the three headline events only, with hand-built groups rather than official MedDRA SMQs (those need a licence).
 * **Multiple testing.** 538 pairs were tested. A Benjamini-Hochberg false discovery rate check ([`fdr_all_pairs.csv`](results/tables/fdr_all_pairs.csv)) keeps all 359 ROR signals (largest q 0.029), and even a Bonferroni correction keeps 347, because FAERS counts are large. Multiple testing is therefore not what limits these results; reporting bias is.
 * **Approximate EBGM.** The FDA fits the EBGM prior to every drug-event pair in FAERS. The free API cannot give that, so the prior here is fitted to the 538 drug-event cells we have (each drug's 100 most reported events plus the targeted events).
-* **Time to signal uses date received**, not the date the event happened, and a lenient rule. "First flagged" means "first hint".
+* **Time to signal uses date received** in the main analysis, with a lenient rule. "First flagged" means "first hint". An event-date version is given below; event dates are missing in many reports and can contain typing errors.
 * **Pre-approval reports.** Semaglutide and tirzepatide have reports from clinical trials before approval, so some signals appear before launch.
 * **Attention and exposure proxies.** Wikipedia and PubMed only approximate attention; monthly series are short and Granger tests are exploratory. Medicare Part D under-represents younger and weight-loss users.
 * **Time to onset** is available for 25 to 45% of cases, uses partial dates, and same-day onsets may be data artefacts (a sensitivity analysis drops them).
@@ -226,7 +238,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 Added Dec 19 2026, from the limitations below:
 
 - [x] Correct for multiple testing (false discovery rate over all 538 pairs; Dec 19 2026)
-- [ ] Time to signal by event date instead of date received, where the event date is known
+- [x] Time to signal by event date instead of date received (done Dec 22 2026, see *When events happened versus when they were reported* below)
 - [ ] Re-check the two EMA references on ema.europa.eu
 - [x] Repeat the main results on FAERS 2026 Q3 (published by the FDA; done Dec 21 2026, see *Newest quarter* below)
 - [x] Update the manuscript with this month's checks: new Methods paragraph, Table 4 and limitations, all marked post hoc (Dec 20 2026)

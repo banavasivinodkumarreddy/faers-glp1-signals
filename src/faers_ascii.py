@@ -40,10 +40,12 @@ def _read(z, name, usecols):
 
 
 def reduce_quarter(zip_path, drugs: list[str], events: list[str]) -> tuple[pd.DataFrame, set]:
-    """One row per report: caseid, caseversion, primaryid, fda_dt and flags.
+    """One row per report: caseid, caseversion, primaryid, fda_dt, init_fda_dt
+    (first receipt of the case), event_dt (when the event happened) and flags.
     Returns (table, deleted caseids)."""
     z = zipfile.ZipFile(zip_path)
-    demo = _read(z, _member(z, "DEMO"), {"primaryid", "caseid", "caseversion", "fda_dt"})
+    demo = _read(z, _member(z, "DEMO"), {"primaryid", "caseid", "caseversion", "fda_dt",
+                                          "init_fda_dt", "event_dt"})
     drug = _read(z, _member(z, "DRUG"), {"primaryid", "role_cod", "drugname", "prod_ai"})
     reac = _read(z, _member(z, "REAC"), {"primaryid", "pt"})
 
