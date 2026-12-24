@@ -105,6 +105,8 @@ Every conclusion is unchanged. Gastric emptying and NAION reports for semaglutid
 
 Most gastric emptying reports describe events that happened **years earlier**, the pattern expected when lawsuits prompt people to report old events (catch-up reporting). Half of the semaglutide NAION reports also arrived a year or more late. Suicidal ideation reports were mostly prompt. Caveats: events before 2015 are counted in 2015 Q1; event dates before a drug's approval come from clinical trials or data entry errors; only cases with a month-level event date are used (about 40%).
 
+![Reporting delay after the event](results/figures/fig16_report_lag.png)
+
 With a Medicare denominator, semaglutide's overall reporting rate *fell* from 311 to 161 per 100,000 claims (2020 to 2024) while gastric-emptying reports per claim rose 8.6-fold (2022 to 2024): event-specific stimulated reporting, measured.
 
 ## What I found
@@ -238,7 +240,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 Added Dec 19 2026, from the limitations below:
 
 - [x] Correct for multiple testing (false discovery rate over all 538 pairs; Dec 19 2026)
-- [x] Time to signal by event date instead of date received (done Dec 22 2026, see *When events happened versus when they were reported* below)
+- [x] Time to signal by event date instead of date received (done Dec 22 2026, see *When events happened versus when they were reported* below; figure 16 added Dec 23)
 - [ ] Re-check the two EMA references on ema.europa.eu
 - [x] Repeat the main results on FAERS 2026 Q3 (published by the FDA; done Dec 21 2026, see *Newest quarter* below)
 - [x] Update the manuscript with this month's checks: new Methods paragraph, Table 4 and limitations, all marked post hoc (Dec 20 2026)

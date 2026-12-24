@@ -18,6 +18,7 @@ rule all:
         "results/tables/ebgm_targeted.csv",
         "results/tables/comparator_obesity.csv",
         "results/tables/fdr_all_pairs.csv",
+        "results/figures/fig16_report_lag.png",
 
 rule fetch_counts:
     """Download report counts from openFDA (cached in data/raw/cache)."""
@@ -271,3 +272,12 @@ rule score_fdr:
         table="results/tables/fdr_all_pairs.csv",
     script:
         "workflow/scripts/score_fdr.py"
+
+rule make_figure_report_lag:
+    """Figure 16: reporting delay after the event (from the quarterly-file analysis)."""
+    input:
+        lag="results/tables/report_lag_headline.csv",
+    output:
+        fig="results/figures/fig16_report_lag.png",
+    script:
+        "workflow/scripts/make_figure_report_lag.py"
