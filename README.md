@@ -240,7 +240,7 @@ Planned improvements, roughly one per day. Each one is a separate commit so the 
 Added Dec 19 2026, from the limitations below:
 
 - [x] Correct for multiple testing (false discovery rate over all 538 pairs; Dec 19 2026)
-- [x] Time to signal by event date instead of date received (done Dec 22 2026, see *When events happened versus when they were reported* below; figure 16 added Dec 23)
+- [x] Time to signal by event date instead of date received (done Dec 22 2026, see *When events happened versus when they were reported* below; figure 16 added Dec 23; in the manuscript as Figure 5, Dec 24)
 - [ ] Re-check the two EMA references on ema.europa.eu
 - [x] Repeat the main results on FAERS 2026 Q3 (published by the FDA; done Dec 21 2026, see *Newest quarter* below)
 - [x] Update the manuscript with this month's checks: new Methods paragraph, Table 4 and limitations, all marked post hoc (Dec 20 2026)
