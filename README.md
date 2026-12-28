@@ -174,7 +174,7 @@ cd faers-glp1-signals
 conda env create -f environment.yml
 conda activate faers-glp1
 
-pytest -q              # 28 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
+pytest -q              # 29 tests: 2x2 statistics, IC, time to signal, dedup, change point, Weibull, lead-lag, ITS, segmentation
 snakemake -n           # dry run: shows the steps
 snakemake -c1          # runs the pipeline (uses the cached API responses)
 

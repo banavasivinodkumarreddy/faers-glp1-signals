@@ -164,3 +164,27 @@ def test_bh_qvalues_match_hand_calculation():
     from src.disproportionality import bh_qvalues
     # p sorted: 0.01, 0.02, 0.03, 0.5 -> raw 0.04, 0.04, 0.04, 0.5
     assert np.allclose(bh_qvalues([0.5, 0.01, 0.03, 0.02]), [0.5, 0.04, 0.04, 0.04])
+
+
+def test_faers_ascii_reduce_quarter_handles_reissued_files(tmp_path):
+    """2018 Q1 was reissued as DEMO18Q1_new.txt etc.; the reader must pick
+    the _new tables and flag drugs, suspect roles and events correctly."""
+    import zipfile
+    from src.faers_ascii import reduce_quarter
+    zp = tmp_path / "q.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("ascii/DEMO18Q1.txt", "primaryid$caseid$caseversion$fda_dt\n9$9$1$20180101\n")
+        z.writestr("ascii/DEMO18Q1_new.txt",
+                   "primaryid$caseid$caseversion$fda_dt$init_fda_dt$event_dt\n"
+                   "11$1$1$20180105$20180105$201712\n12$2$1$20180106$20180106$\n")
+        z.writestr("ascii/DRUG18Q1_new.txt", "primaryid$role_cod$drugname$prod_ai\n"
+                   "11$PS$OZEMPIC$SEMAGLUTIDE\n12$C$OZEMPIC$SEMAGLUTIDE\n")
+        z.writestr("ascii/REAC18Q1_new.txt", "primaryid$pt\n11$Impaired gastric emptying\n12$Nausea\n")
+        z.writestr("deleted/DELETE18Q1.txt", "77\n")
+    t, deleted = reduce_quarter(zp, ["SEMAGLUTIDE"], ["IMPAIRED GASTRIC EMPTYING", "NAUSEA"])
+    t = t.set_index("primaryid")
+    assert list(t.index) == ["11", "12"]                      # _new table used
+    assert t.loc["11", "sus_SEMAGLUTIDE"] and not t.loc["12", "sus_SEMAGLUTIDE"]
+    assert t.loc["12", "any_SEMAGLUTIDE"]                     # concomitant still "any"
+    assert t.loc["11", "evt_IMPAIRED GASTRIC EMPTYING"] and t.loc["12", "evt_NAUSEA"]
+    assert deleted == {"77"}

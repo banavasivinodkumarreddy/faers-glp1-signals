@@ -58,7 +58,7 @@ Spontaneous reporting systems detect rare or unexpected reactions early, but rep
 
 *Synthesis.* Ten lines of evidence per pair were mapped to Bradford Hill viewpoints [7] with pre-specified, published rules (`workflow/scripts/score_synthesis.py`).
 
-Software: Python 3, pandas, NumPy, SciPy, Snakemake 9 (exact versions in requirements-lock.txt); 28 unit tests; continuous integration re-runs every analysis on each commit.
+Software: Python 3, pandas, NumPy, SciPy, Snakemake 9 (exact versions in requirements-lock.txt); 29 unit tests; continuous integration re-runs every analysis on each commit.
 
 ## Results
 
