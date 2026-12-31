@@ -249,6 +249,10 @@ Added Dec 19 2026, from the limitations below:
 
 Data: U.S. FDA, FAERS via [openFDA](https://open.fda.gov/apis/drug/event/) (openFDA notes its data are not validated and should not be used for medical decisions); Wikimedia pageviews API; NCBI PubMed E-utilities; CMS Medicare Part D Spending by Drug; Health Canada, Canada Vigilance Adverse Reaction Online Database (Open Government Licence, Canada). For FAERS, aggregate counts plus a compact de-identified extract (no narratives) of the reports behind five headline signals are stored. Code: MIT licence.
 
+## What changed
+
+See [`CHANGELOG.md`](CHANGELOG.md) for each change, why it was made and the commit that made it.
+
 ## How to cite
 
 GitHub shows a **Cite this repository** button built from [`CITATION.cff`](CITATION.cff). The analysis plan is registered at [osf.io/6ecg4](https://osf.io/6ecg4).
