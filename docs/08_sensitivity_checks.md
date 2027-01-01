@@ -1,4 +1,4 @@
-# Three more ways to try to break a signal (December 2026)
+# More ways to try to break a signal (December 2026)
 
 After the confirmatory tests, three further checks were added, one per day.
 Each asks a different "what if the signal is an artefact?" question. The
@@ -101,3 +101,54 @@ the lower limit, which is the conservative part of the estimate.
 artefacts (word choice, small numbers, patient mix, publicity) less likely
 explanations. Causation needs studies with a known number of users, such as
 cohort studies in health records.
+
+## Later additions (late December 2026)
+
+### 4. What if duplicates inflate the counts? (full case-level deduplication)
+
+**The problem.** One patient's case can be sent several times (first report,
+follow-ups, the same case from a doctor and a manufacturer). openFDA shows
+one record per report but does not merge follow-ups of the same case.
+
+**What was done.** The FDA's quarterly FAERS files carry a case number and a
+version. All 47 quarters from 2015 to September 2026 were downloaded, only
+the latest version of each case was kept, and cases the FDA deleted were
+removed: 18.6 million report versions became 15.8 million cases. Every pair
+was then recounted with the drug listed as a *suspect*, not just mentioned.
+
+**Result.** 84 of 85 pairs reach the same conclusion. The headline ROR values
+rise slightly (semaglutide gastric emptying 93 to 113), because dropping
+"mentioned but not suspected" reports removes noise.
+
+### 5. What if one of hundreds of tests is a fluke? (false discovery rate)
+
+538 pairs were tested. The Benjamini-Hochberg method asks: among everything
+flagged, what share could be false alarms? All 359 signals pass at 5%, and
+347 pass even Bonferroni. With millions of reports, chance is not the issue;
+bias is.
+
+### 6. When did the events actually happen? (reporting delay)
+
+Each case has the date it reached the FDA and, in about 40% of cases, the
+month the event happened. For semaglutide gastric emptying the median delay
+was **32 months** and 89% were reported more than a year late; for
+suicidal ideation it was 3 months and 18%. Reports of old events arriving
+in bulk are the fingerprint of *catch-up reporting*, here most likely
+prompted by lawsuits.
+
+### More interview questions
+
+**Why keep the latest case version, not the first?** Follow-ups add or
+correct information (outcome, drugs, dates); the FDA recommends the latest.
+
+**Why did ROR go up after deduplication?** The suspect-only count removes
+reports where the drug was only a bystander, which dilute the signal.
+
+**Does a long reporting delay mean the signal is false?** No. It means many
+reports were prompted by something outside medicine, so the *size* of the
+signal is inflated. The gastric emptying signal was already present before
+the lawsuits.
+
+**What is the weakness of event dates?** They are missing in most reports,
+can be typed wrongly, and events before a drug's approval come from trials
+or errors. That is why they are a sensitivity analysis, not the main one.
