@@ -12,8 +12,9 @@ This is a reproducible pharmacovigilance project built only on **public data** (
 * **case-level review** of 7,375 individual reports (deduplication, drug role, indication, confounding co-medication, Weibull time to onset),
 * **measured attention** from Wikipedia pageviews and PubMed publication counts (lead-lag and Granger tests),
 * a **real exposure denominator** from Medicare Part D claims, and
-* a **Bradford Hill evidence scorecard** per signal, and
-* **pre-specified confirmatory tests** written into a [protocol](paper/protocol.md), committed *before* they were run and registered on [OSF](https://osf.io/6ecg4): negative-control events, interrupted time series at fixed external dates, a deduplicated suspect-only recount, and **replication in a second national database** (Health Canada's Canada Vigilance).
+* a **Bradford Hill evidence scorecard** per signal,
+* **pre-specified confirmatory tests** written into a [protocol](paper/protocol.md), committed *before* they were run and registered on [OSF](https://osf.io/6ecg4): negative-control events, interrupted time series at fixed external dates, a deduplicated suspect-only recount, and **replication in a second national database** (Health Canada's Canada Vigilance), and
+* **post hoc stress tests** added in December 2026: grouped MedDRA terms, the FDA's EBGM, a weight-loss-drug comparator, full case-level deduplication from the FDA quarterly files, a false discovery rate check and the delay from event to report (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 A draft research letter written to the READUS-PV reporting guideline is in [`paper/manuscript.md`](paper/manuscript.md).
 
@@ -193,11 +194,14 @@ src/disproportionality.py   PRR / ROR / CI / chi-square / IC / signal rules
 src/validation.py           dedup, change point, Weibull time to onset, within-class ROR
 src/timeseries.py           cross-correlation and Granger tests
 src/confirmatory.py         interrupted time series (quasi-Poisson) and binary segmentation
+src/ebgm.py                 EBGM (FDA MGPS) with a fitted gamma-mixture prior
+src/faers_ascii.py          reader and case-level deduplication for the FDA quarterly FAERS files
 workflow/scripts/           one script per pipeline step
-tests/                      unit tests for the statistics
+tests/                      29 unit tests (statistics, deduplication, file reader, app smoke test)
 data/processed/             downloaded counts (CSV) and fetch metadata
+data/raw/faers_ascii/       reduced quarterly FAERS files (not committed; rebuilt by fetch_faers_quarterly.py)
 results/tables/             signal tables (targeted, screen, summary)
-results/figures/            fifteen figures
+results/figures/            sixteen figures
 paper/                      protocol, draft manuscript, READUS-PV checklist, co-author outreach
 app/streamlit_app.py        interactive explorer
 docs/                       plain-language explainer, results, interview Q&A
